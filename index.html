@@ -190,15 +190,242 @@ details summary{cursor:pointer;color:var(--muted)}
 .ocard.shake{animation:shake .45s ease infinite}
 @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
 @media (prefers-reduced-motion:no-preference){ .cell{transition:background .2s, box-shadow .2s} }
+/* 조이마스터 */
+.joygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+.joym{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:68px;background:var(--surface);display:flex;flex-direction:column;gap:2px}
+.joym .mo{font-size:12px;color:var(--muted);font-weight:700}
+.joym .nm{font-size:16px;font-weight:700;line-height:1.35}
+.joym.wait .nm{color:var(--rail)}
+.joym.roll{border-color:var(--turn);box-shadow:0 0 0 3px var(--turn-soft)}
+.joym.roll .nm{color:var(--muted)}
+.joym.land{border-color:var(--accent);background:var(--accent-soft)}
+.joym.land .nm{color:var(--accent);animation:pop .35s ease}
+.joym.now{border-color:var(--turn);background:var(--turn-soft)}
+.joym.now .mo::after{content:" · 이번 달";color:var(--turn)}
+.joym.me{box-shadow:0 0 0 2px var(--accent)}
+.joychips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.joychips .btn.off{opacity:.5;text-decoration:line-through}
+.joyper{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px;max-width:520px}
+.joyper .btn{padding:6px 4px;line-height:1.25}
+.joyper .btn.many{background:#fff3c4;border-color:#e0b100;font-weight:700}
+.joym.vis{cursor:pointer}
+.joym.vis:hover{border-color:var(--accent)}
+.joylive{display:flex;align-items:center;gap:10px;margin-top:8px;padding:10px 14px;border-radius:10px;background:var(--turn-soft);color:var(--ink);font-weight:700}
+.joylive .dot{width:10px;height:10px;border-radius:50%;background:var(--turn);animation:jpulse 1s ease infinite}
+@keyframes jpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+/* 조이마스터 공개 장면 (모든 화면에서 같이) */
+#joy,#home{word-break:keep-all}
+.jshow{word-break:keep-all;position:fixed;inset:0;z-index:60;background:rgba(8,10,20,.98);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden}
+.jshow .jbox{position:relative;z-index:2;width:100%;max-width:560px;text-align:center;color:#fff}
+.jshow .jyear{font-size:14px;opacity:.75;letter-spacing:1px}
+.jshow .jmonth{font-size:64px;font-weight:800;line-height:1.1;margin:6px 0 2px;letter-spacing:-2px;color:#ffd166;text-shadow:0 4px 24px rgba(255,209,102,.35)}
+.jshow .jq{font-size:18px;opacity:.85;min-height:28px}
+.jshow .jreel{margin:18px auto 8px;max-width:420px;height:110px;border-radius:18px;background:linear-gradient(#ffffff10,#ffffff22,#ffffff10);border:2px solid #ffffff30;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.jshow .jreel::before,.jshow .jreel::after{content:"";position:absolute;left:0;right:0;height:26px;pointer-events:none}
+.jshow .jreel::before{top:0;background:linear-gradient(rgba(8,10,20,.55),transparent)}
+.jshow .jreel::after{bottom:0;background:linear-gradient(transparent,rgba(8,10,20,.55))}
+.jshow .jname{font-size:44px;font-weight:800;letter-spacing:-1px;white-space:nowrap}
+.jshow .jname.tick{animation:jtick .09s linear}
+@keyframes jtick{0%{transform:translateY(-38%);opacity:.3}100%{transform:translateY(0);opacity:1}}
+.jshow .jname.slow{color:#ffd166}
+.jshow .jreel.won{border-color:#ffd166;box-shadow:0 0 0 4px #ffd16655,0 0 60px #ffd16666;background:#ffd16622}
+.jshow .jname.won{color:#ffd166;animation:jwin .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes jwin{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.jshow .jcongrats{font-size:20px;font-weight:700;min-height:30px;margin-top:6px}
+.jshow .jcongrats.me{color:#ffd166;font-size:24px;animation:jwin .6s cubic-bezier(.2,1.6,.4,1)}
+.jshow .jpool{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:14px auto 0;max-width:520px}
+.jshow .jpool span{font-size:12px;padding:3px 9px;border-radius:10px;background:#ffffff18;color:#ffffffcc;transition:all .2s}
+.jshow .jpool span.hot{background:#ffd166;color:#1a1300;font-weight:700;transform:scale(1.12)}
+.jshow .jpool span.out{opacity:.25;text-decoration:line-through}
+.jshow .jstrip{display:grid;grid-template-columns:repeat(6,1fr) 1.25fr;grid-template-rows:auto auto;gap:6px;margin:18px auto 0;max-width:760px;width:100%}
+.jshow .jstrip > div{font-size:15px;font-weight:700;line-height:1.3;padding:7px 3px;border-radius:9px;background:#ffffff12;color:#ffffff88;min-height:54px;display:flex;flex-direction:column;justify-content:center}
+.jshow .jstrip > div b{display:block;font-size:11px;opacity:.7;font-weight:400;margin-bottom:1px}
+.jshow .jstrip > div span{display:block;white-space:nowrap}
+.jshow .jstrip > div.done{background:#ffffff26;color:#fff}
+.jshow .jstrip > div.cur{background:#ffd166;color:#1a1300;font-weight:800}
+.jshow .jstrip > div.jrestbox{grid-column:7;grid-row:1 / span 2;background:linear-gradient(160deg,#ffffff18,#ffffff08);border:2px dashed #ffd16688;color:#ffd166;font-size:22px;font-weight:900}
+.jshow .jstrip > div.jrestbox b{font-size:13px;color:#ffd166;opacity:1;font-weight:800}
+.jshow .jstrip > div.jrestbox .ic{font-size:30px;line-height:1.1}
+.jshow .jstrip > div.jrestbox.open{background:linear-gradient(160deg,#ffd166,#f4a300);color:#1a1300;border:2px solid #fff;box-shadow:0 0 26px #ffd166aa;animation:jwin .6s cubic-bezier(.2,1.6,.4,1)}
+.jshow .jstrip > div.jrestbox.open b{color:#1a1300}
+.jshow .jfoot{margin-top:16px;display:flex;justify-content:center;gap:8px}
+.jshow .jfoot .btn{background:#ffffff1a;border-color:#ffffff40;color:#fff}
+.jshow canvas{position:absolute;inset:0;z-index:1;pointer-events:none}
+/* 서바이벌: 후보 카드가 한 명씩 탈락 */
+.jshow .jarena{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px auto 6px;max-width:540px;min-height:110px;align-content:center}
+.jshow .jc{position:relative;min-width:96px;padding:10px 12px;border-radius:12px;background:#ffffff1c;border:2px solid #ffffff38;font-size:17px;font-weight:800;color:#fff;transition:all .35s cubic-bezier(.3,1.4,.5,1)}
+.jshow .jc small{display:block;font-size:11px;font-weight:400;opacity:.7}
+.jshow .jc.hot{background:#ffd16640;border-color:#ffd166;transform:scale(1.08)}
+.jshow .jc.out{opacity:.18;transform:scale(.86);filter:grayscale(1)}
+.jshow .jc.out::after{content:"✕";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;color:#ef476f;opacity:1}
+.jshow .jc.gone{display:none}
+.jshow .jc.final{font-size:28px;min-width:170px;padding:18px 20px;animation:jbeat .8s ease infinite}
+.jshow .jc.final.hot{background:#ffd16655;box-shadow:0 0 40px #ffd16699}
+@keyframes jbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.08)}30%{transform:scale(1)}45%{transform:scale(1.05)}}
+.jshow .jc.win{font-size:40px;min-width:240px;padding:22px 26px;background:#ffd166;color:#1a1300;border-color:#fff;box-shadow:0 0 0 6px #ffd16655,0 0 90px #ffd166aa;animation:jwin .7s cubic-bezier(.2,1.6,.4,1)}
+.jshow .jc.win small{color:#1a1300}
+.jshow .jcount{font-size:120px;font-weight:900;line-height:1;color:#ffd166;animation:jcnt .8s ease}
+@keyframes jcnt{0%{transform:scale(2.2);opacity:0}40%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:.85}}
+.jshow .jleft{font-size:13px;opacity:.7;margin-top:4px;min-height:20px}
+.jshow.shake .jbox{animation:jshake .5s ease infinite}
+@keyframes jshake{0%,100%{transform:translate(0)}20%{transform:translate(-3px,1px)}40%{transform:translate(3px,-1px)}60%{transform:translate(-2px,-1px)}80%{transform:translate(2px,1px)}}
+.jshow.flash::before{content:"";position:absolute;inset:0;background:#fff;z-index:3;pointer-events:none;animation:jflash .5s ease forwards}
+@keyframes jflash{0%{opacity:.85}100%{opacity:0}}
+.jshow .jsound{position:absolute;top:0;right:0;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;opacity:.7}
+/* 처음 화면: 자리뽑기 / 조이마스터 고르기 */
+body[data-view="home"] .wrap > :not(.top):not(#offline):not(#home):not(#login){display:none !important}
+body[data-view="seat"] #home, body[data-view="seat"] #joy{display:none !important}
+body[data-view="joy"] .wrap > :not(.top):not(#offline):not(#joy):not(#login){display:none !important}
+body:not([data-view="home"]) #home{display:none}
+body[data-view="home"] #gohome{display:none}
+.top h1{cursor:pointer}
+#gohome{margin-left:auto;align-self:center}
+.homebtns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.homebtn{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 18px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-height:190px;justify-content:center;transition:transform .15s,border-color .15s}
+.homebtn:hover{transform:translateY(-2px);border-color:var(--muted)}
+.homebtn .ic{font-size:46px;line-height:1}
+.homebtn .tt{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.homebtn .st{font-size:14px;color:var(--muted)}
+.homebtn.live{border-color:#e0b100;box-shadow:0 0 0 3px rgba(224,177,0,.18)}
+.homebtn .lv{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#e0b100}
+.homebtn .lv::before{content:"";width:9px;height:9px;border-radius:50%;background:#ef476f;animation:hpulse 1.1s ease infinite}
+@keyframes hpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+@media (max-width:560px){ .homebtns{grid-template-columns:1fr} .homebtn{min-height:130px;padding:20px 14px} }
+.joyedit{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px}
+.joyedit .em{border:1px solid var(--line);border-radius:10px;padding:8px}
+.joyedit .em.chg{border-color:#e0b100;background:rgba(224,177,0,.08)}
+.joyedit select{width:100%;margin-top:4px}
+.joym .ed{font-size:11px;color:#e0b100;margin-top:2px}
+/* 달마다 다른 공개 연출 */
+.jshow.gold{background:radial-gradient(circle at 50% 35%,rgba(120,80,0,.97),rgba(30,14,0,.97) 70%)}
+.jshow.gold .jmonth{animation:jwin .7s cubic-bezier(.2,1.6,.4,1);text-shadow:0 0 30px #ffd166,0 0 60px #ef476f}
+.jshow .jintro{display:flex;flex-direction:column;align-items:center;gap:6px;animation:jwin .7s cubic-bezier(.2,1.6,.4,1)}
+.jshow .jintro .ic{font-size:76px;line-height:1}
+.jshow .jintro .tt{font-size:22px;font-weight:800;color:#ffd166}
+.jshow .jc.down{background:repeating-linear-gradient(45deg,#3a2f6b,#3a2f6b 8px,#2c2454 8px,#2c2454 16px);border-color:#8f7bff;min-height:58px;display:flex;align-items:center;justify-content:center}
+.jshow .jc.down .bk{font-size:26px;color:#cfc6ff}
+.jshow .jc.flip{animation:jflip .45s ease}
+@keyframes jflip{0%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.jshow .jwheelbox{position:relative;width:300px;height:300px;margin:18px auto 6px}
+.jshow .jwheel{position:absolute;inset:0;border-radius:50%;border:5px solid #fff;box-shadow:0 0 40px #ffd16655;overflow:hidden}
+.jshow .jwheel span{position:absolute;inset:0}
+.jshow .jwheel span b{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;color:#1a1300;writing-mode:vertical-rl;letter-spacing:-1px}
+.jshow .jpointer{position:absolute;top:-18px;left:50%;transform:translateX(-50%);z-index:2;font-size:30px;color:#fff;text-shadow:0 2px 8px #000}
+.jshow .jrace{width:100%;display:flex;flex-direction:column;gap:3px}
+.jshow .jrace .ln{display:flex;align-items:center;gap:6px;transition:background .2s;border-radius:6px}
+.jshow .jrace .ln .nm{width:52px;font-size:12px;text-align:right;opacity:.8;flex:none}
+.jshow .jrace .ln .tr{position:relative;flex:1;height:20px;border-bottom:1px dashed #ffffff30}
+.jshow .jrace .ln .tr::after{content:"";position:absolute;right:0;top:-2px;bottom:-2px;width:5px;background:repeating-linear-gradient(#fff 0 4px,#000 4px 8px)}
+.jshow .jrace .ln .rn{position:absolute;bottom:0;font-size:16px;transform:scaleX(-1)}
+.jshow .jrace .ln.lead{background:#ffd16622}
+.jshow .jrace .ln.lead .nm{color:#ffd166;opacity:1;font-weight:800}
+.jshow .jrace .ln.win .rn{font-size:24px}
+.jshow.dark .jarena .jc:not(.hot){opacity:.22}
+.jshow .jc.bomb{border-color:#ef476f;background:#ef476f33}
+.jshow .jc.bomb::before{content:"💣";position:absolute;top:-16px;right:-8px;font-size:24px;animation:jtick .2s linear infinite}
+.jshow .jc.boom{background:#ef476f;border-color:#fff;transform:scale(1.15)}
+.jshow .jc.boom::before{content:"💥";font-size:34px;top:-22px}
+.jshow .jb{display:inline-flex;flex-direction:column;align-items:center;gap:2px;animation:jfloat 2.4s ease-in-out infinite;transition:transform .9s ease,opacity .3s}
+.jshow .jb i{display:block;width:44px;height:54px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 30%,#ffffffaa,var(--c) 40%);box-shadow:inset -4px -6px 10px #0004}
+.jshow .jb i::after{content:"";display:block;width:2px;height:16px;background:#ffffff66;margin:54px auto 0}
+.jshow .jb span{font-size:12px;font-weight:700;margin-top:14px}
+.jshow .jb.pop{animation:jpop .3s ease forwards}
+.jshow .jb.up{animation:none;transform:translateY(-30px) scale(1.5)}
+@keyframes jfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes jpop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(0);opacity:0}}
+.jshow .jgacha .cap{font-size:96px;line-height:1.1;display:inline-block}
+.jshow .jgacha .cap.rattle{animation:jrattle .12s linear}
+.jshow .jgacha .cap.open{animation:jwin .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes jrattle{0%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}100%{transform:rotate(0)}}
+.jshow .jgacha .pool{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:10px}
+.jshow .jgacha .pool span{font-size:12px;padding:3px 9px;border-radius:10px;background:#ffffff18;color:#ffffffcc;transition:all .15s}
+.jshow .jgacha .pool span.hot{background:#ffd166;color:#1a1300;font-weight:700}
+.jshow .jreels{display:flex;gap:10px;width:100%}
+.jshow .jreels .jreel{flex:1;min-width:0;margin:18px 0 8px}
+.jshow .jreels .jname{font-size:32px}
+.jshow .jwins{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.jshow .jwins .jc.win{min-width:180px;font-size:34px}
+@media (max-width:560px){ .jshow .jwheelbox{width:250px;height:250px} .jshow .jreels .jname{font-size:24px} .jshow .jwins .jc.win{font-size:28px;min-width:140px} }
+/* 카드 방식: 각자 카드 한 장 */
+.jdeck{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin-top:10px}
+.jdc{font:inherit;height:92px;border-radius:12px;border:2px solid #8f7bff;background:repeating-linear-gradient(45deg,#3a2f6b,#3a2f6b 8px,#2c2454 8px,#2c2454 16px);color:#cfc6ff;font-size:28px;cursor:pointer;transition:transform .15s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
+.jdc:not([disabled]):hover{transform:translateY(-3px) rotate(-2deg);border-color:#ffd166}
+.jdc[disabled]{cursor:default;opacity:.75}
+.jdc.up{background:var(--surface);border-color:var(--line);color:var(--ink);animation:jflip .45s ease;opacity:1}
+.jdc.up b{font-size:18px;color:#e0b100}
+.jdc.up span{font-size:12px}
+.jdc.rest b{color:var(--muted);font-size:15px}
+.jdc.mine{border-color:#e0b100;box-shadow:0 0 0 3px rgba(224,177,0,.3)}
+@keyframes jflip{0%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+#jcpop{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:70;background:rgba(8,10,20,.93);color:#fff;border:2px solid #ffd166;border-radius:18px;padding:22px 34px;text-align:center;pointer-events:none;box-shadow:0 10px 60px #000a;min-width:260px}
+#jcpop .who{font-size:18px;opacity:.85}
+#jcpop .card{font-size:54px;line-height:1.2;margin:6px 0}
+#jcpop .big{font-size:40px;font-weight:900;color:#ffd166;animation:jwin .6s cubic-bezier(.2,1.6,.4,1)}
+#jcpop .big.rest{color:#cfd6e0;font-size:28px}
+#jcpop canvas{position:fixed;inset:0;pointer-events:none}
+.jshow .jfine{flex-basis:100%;margin-top:14px;font-size:14px;line-height:1.6;color:#ffe9b0;background:#00000055;border:1px dashed #ffd16688;border-radius:10px;padding:8px 12px}
+.jshow .jfine div{white-space:pre-line;word-break:keep-all;margin:4px 0;animation:jwin .5s cubic-bezier(.2,1.6,.4,1)}
+.jshow .jlotto{display:flex;flex-direction:column;align-items:center}
+.jshow .jlotto .drum{position:relative;width:250px;height:250px;border-radius:50%;border:4px solid #ffffffb0;background:radial-gradient(circle at 35% 28%,#ffffff2a,#ffffff08 60%);box-shadow:inset 0 0 30px #ffffff22,0 0 40px #4cc9f055;overflow:hidden}
+.jshow .jlotto .ball{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 58%);color:#1a1300;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:inset -3px -4px 6px #0003;letter-spacing:-.5px}
+.jshow .jlotto .chute{width:22px;height:22px;background:linear-gradient(#ffffff66,#ffffff22);border-radius:0 0 8px 8px;margin-top:-2px}
+.jshow .jlotto .out{min-height:90px;display:flex;align-items:center;justify-content:center}
+.jshow .jlotto .out .ball{position:static;width:80px;height:80px;font-size:17px;box-shadow:0 0 30px #ffd166aa,inset -4px -6px 8px #0003;animation:jdrop .8s cubic-bezier(.2,1.5,.4,1)}
+@keyframes jdrop{0%{transform:translateY(-70px) scale(.5)}100%{transform:translateY(0) scale(1)}}
+.jshow .jladder{width:100%;max-width:680px;margin:0 auto}
+.jshow .jladder svg{width:100%;height:auto;max-height:52vh;display:block}
+.jshow .jladder .nm{fill:#fff;font-size:15px;font-weight:800;text-anchor:middle}
+.jshow .jladder .nm.lose{fill:#ffffff66}
+.jshow .jladder .nm.win{fill:#ffd166;font-size:17px}
+.jshow .jladder .rail,.jshow .jladder .rung{stroke:#ffffff55;stroke-width:3;stroke-linecap:round}
+.jshow .jladder .trace{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.jshow .jladder .trace.lose{stroke:#8ecae6}
+.jshow .jladder .trace.win{stroke:#ffd166;filter:drop-shadow(0 0 6px #ffd166)}
+.jshow .jladder .prize rect{fill:#ffffff22;stroke:#ffffff55;stroke-width:2}
+.jshow .jladder .prize text{fill:#fff;font-size:15px;font-weight:800;text-anchor:middle}
+.jshow .jladder .prize text{font-size:13px;fill:#ffffffaa}
+.jshow .jladder .prize.goal rect{fill:#ffd16655;stroke:#ffd166;animation:jglow 1s ease-in-out infinite}
+@keyframes jglow{0%,100%{opacity:1}50%{opacity:.45}}
+.jshow .jladder .prize.goal text{font-size:16px}
+.jshow .jladder .prize.lose rect{fill:#ffffff10}
+.jshow .jladder .prize.lose text{fill:#ffffff88;font-size:13px}
+.jshow .jladder .prize.win rect{fill:#ffd166;stroke:#fff}
+.jshow .jaward{width:100%}
+.jshow .jaward .cands{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:14px}
+.jshow .jaward .cands span{font-size:12px;padding:3px 9px;border-radius:10px;background:#ffffff18;color:#ffffffcc;transition:all .15s}
+.jshow .jaward .cands span.hot{background:#fff;color:#1a1300;box-shadow:0 0 20px #fff}
+.jshow .jaward .cands span.won{background:#ffd166;color:#1a1300;font-weight:800}
+.jshow .jaward .envs{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.jshow .jenv{position:relative;width:170px;height:110px;border-radius:10px;background:linear-gradient(135deg,#f6d365,#c9922e);border:2px solid #fff3c4;box-shadow:0 8px 30px #0008;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#3a2600;overflow:hidden}
+.jshow .jenv .flap{position:absolute;top:0;left:0;right:0;height:55%;background:linear-gradient(160deg,#ffe08a,#d9a640);clip-path:polygon(0 0,100% 0,50% 100%)}
+.jshow .jenv .seal{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;background:#b3261e;color:#ffd166;display:flex;align-items:center;justify-content:center;font-size:16px;margin-top:8px;box-shadow:0 2px 6px #0006}
+.jshow .jenv small{position:absolute;bottom:6px;font-size:11px;opacity:.8}
+.jshow .jenv.shake1{animation:jrattle .15s linear infinite}
+.jshow .jenv.open{background:#fffaf0;animation:jwin .6s cubic-bezier(.2,1.6,.4,1)}
+.jshow .jenv.open .nm{font-size:30px;font-weight:900;color:#1a1300}
+.jshow .jenv.open small{position:static;opacity:.7}
+.jshow .jdrum{animation:jrattle .12s linear infinite}
+.jshow .jtada{font-size:84px;font-weight:900;color:#ffd166;letter-spacing:-2px;text-shadow:0 0 40px #ffd166,0 0 80px #ef476f;animation:jwin .6s cubic-bezier(.2,1.6,.4,1)}
+.jshow .jc.win.crown{margin-top:30px;animation:jcrown 1s cubic-bezier(.2,1.4,.4,1)}
+.jshow .jc.win.crown::before{content:"👑";position:absolute;top:-46px;left:50%;transform:translateX(-50%);font-size:44px;animation:jwin .8s .4s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes jcrown{0%{transform:scale(.2) rotate(-12deg);opacity:0}60%{transform:scale(1.15) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.joysound{background:none;border:1px solid var(--line);border-radius:8px;padding:2px 8px;cursor:pointer;color:var(--ink);font:inherit;font-size:13px}
+@media (max-width:560px){ .jshow .jmonth{font-size:48px} .jshow .jname{font-size:34px} .jshow .jreel{height:90px} .jshow .jstrip > div{font-size:13px;min-height:48px} .jshow .jstrip > div.jrestbox{font-size:17px} }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><h1>자리뽑기</h1><span class="muted" id="subtitle">좌석 순번 입력</span></div>
+  <div class="top"><h1 data-act="gohome">자리뽑기</h1><span class="muted" id="subtitle">좌석 순번 입력</span><button class="btn mini" id="gohome" data-act="gohome">← 처음 화면</button></div>
   <div id="offline" class="note bad offline" hidden>서버와 연결이 잠시 끊겼어요. 인터넷 연결을 확인해 주세요. 다시 연결되면 자동으로 이어져요.</div>
+  <div id="home"><div class="homebtns">
+    <button class="homebtn" data-act="goview" data-v="seat"><span class="ic">🪑</span><span class="tt">자리뽑기</span><span class="st" id="hseat">불러오는 중…</span></button>
+    <button class="homebtn" data-act="goview" data-v="joy"><span class="ic">🎉</span><span class="tt">조이마스터 뽑기</span><span class="st" id="hjoy">불러오는 중…</span></button>
+  </div><div class="muted" style="text-align:center;font-size:13px;margin-top:12px">보고 싶은 쪽을 고르세요. 진행 중인 쪽은 노란 테두리로 표시돼요.</div></div>
   <div class="card status" id="status"><div><div class="turn">불러오는 중…</div></div></div>
   <div class="card" id="mecard" hidden></div>
   <div class="card" id="votecard" hidden></div>
+  <div class="card" id="joy" hidden></div>
   <div class="card" id="game" hidden>
     <div class="gamehead"><h2 style="margin:0" id="gtitle"></h2><span class="muted" id="gsub" style="font-size:13px"></span></div>
     <div class="gamebox" id="gbox"></div>
@@ -206,7 +433,7 @@ details summary{cursor:pointer;color:var(--muted)}
     <div class="gameact" id="gact"></div>
   </div>
   <div class="card adminbox" id="admin" hidden></div>
-  <div class="card">
+  <div class="card" id="mapcard">
     <div class="row" style="margin-bottom:8px"><h2 style="margin:0">좌석 배치도</h2><span class="grow"></span><span class="muted" id="mapnote" style="font-size:13px"></span></div>
     <div class="mapwrap"><div id="map"></div></div>
     <div class="legend" id="legend"></div>
@@ -384,6 +611,7 @@ function take(j){
     setTimeout(() => orderShow(showStages(j.round)), 0);
   S = j;S.parts = S.parts || {}; S.url = location.origin + location.pathname.replace(/index\.html$/, '');
   if (j.config) initConfig(j.config);
+  joySync(firstLoad);
   const v = j.vote;
   if (v && v.status === 'closed' && v.result && ui.voteApplied !== v.id){ ui.form.methods[v.part] = v.result; ui.voteApplied = v.id; }
   // 새로 정해진 자리 → 장면 대기열 / 사라진 자리 → 대기 해제
@@ -415,10 +643,11 @@ async function poll(){
     if (!loaded){ $('#status').innerHTML = `<div><div class="turn">연결하지 못했어요</div><div class="muted">${esc(e.message || e)}</div></div>`; }
     if (!offline){ offline = true; draw(); }
   }
-  setTimeout(poll, document.hidden ? 15000 : (animBusy || animQ.length ? 2000 : 3000));
+  const joyLive = S.joy && S.joy.status === 'open' && S.joy.shown < 12;   // 조이마스터 공개 중엔 더 자주 확인
+  setTimeout(poll, document.hidden ? 15000 : (joyLive ? 1500 : animBusy || animQ.length ? 2000 : 3000));
 }
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden){ closeOrderShow(); animTok++;if (G){ G.anim = null; G.ball = null; G.spin = null; G.angle = 0; } animQ.forEach(p => pending.delete(p.seat)); animQ = []; pending.clear(); animBusy = false; draw(); return; }
+  if (document.hidden){ JY.skip = true; closeOrderShow(); animTok++;if (G){ G.anim = null; G.ball = null; G.spin = null; G.angle = 0; } animQ.forEach(p => pending.delete(p.seat)); animQ = []; pending.clear(); animBusy = false; draw(); return; }
   if (loaded) gs('jariState', auth(), S.version).then(j => { if (take(j)){ draw(); runQueue(); } }, () => {});
 });
 async function login(pin){
@@ -920,6 +1149,7 @@ function draw(){
   } else mc.hidden = true;
 
   drawVote(r);
+  drawJoy();
   drawGameCard();
   drawAdmin(ph);
 
@@ -1004,6 +1234,905 @@ function drawOrdersAndRest(r, ph, shown, viewRec){
   if (S.isAdmin) lg.innerHTML = '';
   else if (loginOpen) lg.innerHTML = `<input id="pin" type="password" inputmode="numeric" placeholder="진행자 PIN" style="width:140px" autocomplete="off"><button class="btn primary mini" data-act="login">들어가기</button><button class="btn mini" data-act="loginclose">닫기</button>`;
   else lg.innerHTML = `<button class="btn mini" data-act="loginopen" style="opacity:.7">진행자</button>`;
+  drawHome();
+}
+
+/* ---------- 처음 화면: 자리뽑기 / 조이마스터 고르기 (주소 #seat / #joy) ---------- */
+const viewOf = () => { const h = location.hash.replace('#', ''); return h === 'seat' || h === 'joy' ? h : 'home'; };
+function applyView(){ document.body.dataset.view = viewOf(); drawHome(); }
+function setView(v, replace){
+  const url = location.pathname + location.search + (v === 'home' ? '' : '#' + v);
+  if (replace) history.replaceState(null, '', url); else history.pushState(null, '', url);
+  applyView(); window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', applyView);
+window.addEventListener('popstate', applyView);
+function drawHome(){
+  const hs = $('#hseat'), hj = $('#hjoy'); if (!hs || !hj) return;
+  const r = S && S.round, j = S && S.joy;
+  const seatLive = !!(r && r.status !== 'done'), joyLive = !!(j && j.status === 'open');
+  const turn = $('#status .turn');
+  hs.innerHTML = !loaded ? '불러오는 중…' : seatLive ? `<span class="lv">지금 진행 중</span><br>${esc(turn ? turn.textContent : '')}`
+    : r ? '지난 자리 확정 결과 보기' : '아직 순번을 뽑기 전이에요';
+  hj.innerHTML = !loaded ? '불러오는 중…' : joyLive ? (j.mode === 'cards' ? `<span class="lv">카드 뽑는 중</span><br>${(j.picks || []).length}/${j.cands.length}명 뽑음` : `<span class="lv">지금 공개 중</span><br>${j.shown}/12 공개`)
+    : j ? '확정된 결과 보기' : '아직 안 뽑았어요';
+  hs.closest('.homebtn').classList.toggle('live', seatLive);
+  hj.closest('.homebtn').classList.toggle('live', joyLive);
+}
+
+/* ---------- 조이마스터: 1월~12월 월별 담당 (서버가 추첨 번호로 계산, 진행자가 한 달씩 공개) ---------- */
+const MONTHS = Array.from({length:12}, (_,i) => (i+1)+'월');
+const joyDefaultYear = () => { const d = new Date(); return String(d.getMonth() >= 9 ? d.getFullYear()+1 : d.getFullYear()); };
+const joyOutLS = () => { try{ const v = JSON.parse(LS.get('jari.joyOut') || 'null'); return Array.isArray(v) ? v : null; }catch(e){ return null; } };
+const JOY_PER_DEFAULT = [1,1,1,1,2,1,1,1,1,1,1,2];   // 5월·12월만 2명
+const joyPerArr = per => MONTHS.map((_,m) => Math.max(1, Math.min(3, Number(Array.isArray(per) ? per[m] : per) || 1)));
+const joyPerLS = () => { try{ const v = JSON.parse(LS.get('jari.joyPer') || 'null'); return Array.isArray(v) && v.length === 12 ? joyPerArr(v) : JOY_PER_DEFAULT.slice(); }catch(e){ return JOY_PER_DEFAULT.slice(); } };
+function joyPerText(per){
+  const pa = joyPerArr(per), cnt = {}; pa.forEach(n => cnt[n] = (cnt[n] || 0) + 1);
+  const base = +Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
+  if (cnt[base] === 12) return `한 달 ${base}명`;
+  const ex = [1,2,3].filter(n => n !== base && cnt[n]).map(n => MONTHS.filter((_,m) => pa[m] === n).join('·') + ` ${n}명`);
+  return `${ex.join(', ')}, 나머지 ${base}명`;
+}
+const JY = {mode: LS.get('jari.joyMode') === 'cards' ? 'cards' : 'reveal', proxy:'', seen:0, year:joyDefaultYear(), per:joyPerLS(), nums:'', out:joyOutLS(), open:false, view:null, verify:null, confirmReset:false, confirmDel:null,
+            local:0, rolling:-1, key:'', tok:0};
+function joyOut(){ if (!JY.out) JY.out = MEMBERS.filter(m => m.title === '팀장' || m.exclude).map(m => m.name); return JY.out; }
+const joyCands = () => sortCode(MEMBERS.map(m => m.name).filter(n => n && !joyOut().includes(n)));
+const joySeed = (year, nums) => makeSeed(year + '-joy', nums);
+function computeJoy(seed, cands, per){
+  const order = seededShuffle(sortCode(cands), rngOf(seed, 'joy')), pa = joyPerArr(per);
+  let at = 0;
+  return MONTHS.map((_,m) => { const out = []; for (let k = 0; k < pa[m]; k++){ const n = order[(at + k) % order.length]; if (!out.includes(n)) out.push(n); } at += pa[m]; return out; });
+}
+function joyDeck(seed, cands, per){
+  const pa = joyPerArr(per), d = []; pa.forEach((n, m) => { for (let k = 0; k < n; k++) d.push(m); });
+  while (d.length < cands.length) d.push(-1);
+  return seededShuffle(d, rngOf(seed, 'joycards'));
+}
+const joyCardLabel = m => m >= 0 ? MONTHS[m] : '쉬어요';
+function joyCheck(j){
+  if (j.mode === 'cards'){
+    const deck = joyDeck(joySeed(j.year, j.nums), j.cands, j.per), code = seedCode(joySeed(j.year, j.nums));
+    const lines = [{ok: code === j.code, t:`추첨 번호 ${j.code} — 연도·숫자로 다시 만든 값과 ${code === j.code ? '같아요' : '달라요'}`}]
+      .concat((j.picks || []).map(p => { const ok = deck[p.idx] === p.m; return {ok, t:`${p.name} — ${p.idx + 1}번 카드: ${joyCardLabel(p.m)}${ok ? '' : ' (다시 계산: ' + joyCardLabel(deck[p.idx]) + ')'}`}; }));
+    if (j.orig) MONTHS.forEach((mo, m) => { if ((j.orig[m] || []).join(',') !== (j.res[m] || []).join(',')) lines.push({ok:true, edit:true, t:`${mo} ${(j.orig[m] || []).join(', ') || '없음'} → 진행자가 ${j.res[m].join(', ')}(으)로 수정`}); });
+    return lines;
+  }
+  const again = computeJoy(joySeed(j.year, j.nums), j.cands, j.per), code = seedCode(joySeed(j.year, j.nums));
+  const base = j.orig || j.res;
+  return [{ok: code === j.code, t:`추첨 번호 ${j.code} — 연도·숫자로 다시 만든 값과 ${code === j.code ? '같아요' : '달라요'}`}]
+    .concat(base.map((ns, m) => { const ok = ns.join(',') === again[m].join(','), now = j.res[m] || ns, ed = now.join(',') !== ns.join(',');
+      return {ok, edit: ok && ed, t:`${MONTHS[m]} ${ns.join(', ')}${ok ? '' : ' (다시 계산: ' + again[m].join(', ') + ')'}${ed ? ' → 진행자가 ' + now.join(', ') + '(으)로 수정' : ''}`}; }));
+}
+/* 서버 상태가 바뀌면 화면에 보이는 달 수(JY.local)를 따라가게 한다. 새로 공개된 달은 모든 화면에서 굴러가다 멈추는 장면. */
+function joySync(firstLoad){
+  const j = S.joy;
+  if (!j){ JY.key = ''; JY.local = 0; JY.rolling = -1; JY.tok++; return; }
+  if (j.mode === 'cards'){
+    const ps = j.picks || [];
+    if (JY.key !== j.startedAt){ JY.key = j.startedAt; JY.tok++; JY.rolling = -1; JY.verify = null; JY.seen = firstLoad ? ps.length : 0; }
+    JY.local = j.shown;
+    const fresh = ps.slice(JY.seen || 0); JY.seen = ps.length;
+    if (!firstLoad && !document.hidden){
+      fresh.forEach(p => joyCardPop(p));
+      if (fresh.length && j.shown >= 12){ const tk = JY.tok; jcQ = jcQ.then(() => joyRestScene(S.joy, tk)).then(() => { if (!JY.playing) joyClose(); }); }
+    }
+    return;
+  }
+  if (JY.key !== j.startedAt){ JY.key = j.startedAt; JY.tok++; JY.rolling = -1; JY.local = firstLoad ? j.shown : 0; JY.verify = null; }
+  if (j.shown < JY.local){ JY.local = j.shown; JY.rolling = -1; }
+  if (document.hidden) JY.local = j.shown;
+  if (JY.local < j.shown && JY.rolling < 0 && !JY.playing) joyPlay(JY.tok);
+}
+/* 카드 방식: 누가 카드를 뒤집으면 모든 화면에 잠깐 크게 보여 준다 */
+let jcQ = Promise.resolve(), jcWait = 0;
+function joyCardPop(p){
+  jcWait++;
+  jcQ = jcQ.then(async () => {
+    const tok = JY.tok, mine = myName && p.name === myName, quick = --jcWait > 1;   // 여러 장이 밀려 있으면 빨리 넘김
+    if (quick && !mine){ return; }
+    const el = document.createElement('div'); el.id = 'jcpop';
+    el.innerHTML = `<canvas></canvas><div class="who">🃏 ${esc(disp(p.name))}${mine ? ' (나)' : ''}의 카드는…</div><div class="card">🂠</div><div class="big"></div>`;
+    document.body.appendChild(el);
+    if (!quick){ sfx.count(); await jwait(450, tok); sfx.count(); await jwait(450, tok); }
+    el.querySelector('.card').remove();
+    const big = el.querySelector('.big');
+    if (p.m >= 0){
+      const two = (S.joy && (S.joy.res[p.m] || []).length > 1) || joyPerArr(S.joy && S.joy.per)[p.m] > 1;
+      big.textContent = `${MONTHS[p.m]} 조이마스터!${two ? ' 🎊' : ''}`; sfx.win(); if (mine) sfx.me();
+      if (!jreduce()) confetti(el.querySelector('canvas'), tok);
+    } else { big.classList.add('rest'); big.textContent = mine ? '이번엔 쉬어요 😌' : '쉬어요 😌'; sfx.out(); }
+    await jwait(quick ? 900 : 2200, tok);
+    el.remove();
+  });
+}
+/* 공개 장면: 진행자가 공개한 달을 모든 화면에서 슬롯처럼 돌리다 멈춘다. 결과는 이미 서버가 정해 둔 값(연출만 화면에서). */
+const JOY_SPEED = 0.65;   // 연출 속도 (작을수록 빠름)
+const jwait = (ms, tok) => new Promise(res => { ms *= JOY_SPEED; const t0 = Date.now(); const f = () => (tok !== JY.tok || JY.skip || Date.now() - t0 >= ms) ? res() : setTimeout(f, 25); f(); });
+const jreduce = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function joyPlay(tok){
+  JY.playing = true; JY.skip = false;
+  if (viewOf() !== 'joy') setView('joy');
+  try{
+    while (tok === JY.tok && S.joy && JY.local < S.joy.shown){
+      const i = JY.local, many = S.joy.shown - i > 1;
+      JY.rolling = i; drawJoy();
+      if (i === 0 && !document.hidden && !JY.skip) await joyIntroScene(S.joy, tok);
+      if (!document.hidden && !JY.skip) await joyScene(S.joy, i, {fast: many, tok});
+      if (i === 11 && tok === JY.tok && !document.hidden){ JY.skip = false; await joyRestScene(S.joy, tok); }
+      if (tok !== JY.tok) return;
+      JY.local = i + 1; JY.rolling = -1; drawJoy();
+    }
+  } finally { JY.playing = false; JY.rolling = -1; joyClose(); if (tok === JY.tok && S.joy && JY.local < S.joy.shown) joyPlay(JY.tok); else drawJoy(); }
+}
+/* 쉬는 사람: 후보가 자리보다 많으면 남는 사람은 그해 쉬어요 */
+const joySlots = j => joyPerArr(j.per).reduce((a, b) => a + b, 0);
+const joyRestOf = j => { const got = new Set((j.res || []).filter(Boolean).flat()); return j.cands.filter(n => !got.has(n)); };
+function joyRestNote(j){
+  const n = j.cands.length, s = joySlots(j);
+  return n > s ? `후보 ${n}명 중 ${s}명이 조이마스터를 맡고, ${n - s}명은 ${j.year}년 조이마스터를 안 해요` : '';
+}
+const JOY_FINE = [
+  '⚠️ 단, 팀 내 조마 이탈자가 생기면\n그 빈자리는 면제자 몫! 평소에 동료들에게 잘하세요 😉',
+  '👔 신규 입사자는 팀장님이 직권으로\n조이마스터에 바로 지정할 수 있어요 (환영 선물 🎁)'
+];
+/* 처음 안내: 1월 공개 직전에 '몇 명 중 몇 명, 몇 명은 쉬어요' */
+async function joyIntroScene(j, tok){
+  const note = joyRestNote(j); if (!note) return;
+  const el = joyOverlay(j), q = s => el.querySelector(s), n = j.cands.length, s = joySlots(j);
+  q('.jmonth').textContent = '🎉'; q('.jstrip').innerHTML = ''; q('.jcongrats').textContent = ''; q('.jleft').textContent = '';
+  q('.jq').textContent = '조이마스터 뽑기를 시작해요!';
+  q('.jarena').innerHTML = `<div class="jintro"><div class="tt" style="font-size:26px">후보 <b style="font-size:40px">${n}</b>명 중 <b style="font-size:40px">${s}</b>명!</div>
+    <div style="font-size:16px;opacity:.9;margin-top:6px">1월부터 12월까지 ${esc(joyPerText(j.per))}이 맡아요.</div>
+    <div style="font-size:18px;margin-top:10px">😌 <b>${n - s}명</b>은 <b>${esc(j.year)}년 조이마스터를 안 해요</b> — 누군지는 12월 공개 뒤에 빵빠레와 함께! 🎺</div></div>`;
+  sfx.go();
+  await jwait(4200, tok);
+}
+/* 마지막: 12월까지 안 뽑힌 사람에게 빵빠레 */
+/* 아래 달력 띠: 6칸×2줄 + 면제 칸(크게). cell(m) → {cls, names|null(가림)|'?'} */
+function joyStripHTML(j, cell, restOpen){
+  const months = MONTHS.map((mo, m) => { const c = cell(m);
+    const body = c.names === '?' ? '<span>?</span>' : c.names ? c.names.map(n => `<span>${esc(n)}</span>`).join('') : '<span>·</span>';
+    return `<div class="${c.cls}" style="grid-column:${m % 6 + 1};grid-row:${Math.floor(m / 6) + 1}"><b>${mo}</b>${body}</div>`; }).join('');
+  const rest = joyRestOf(j);
+  const rb = !rest.length ? '' : `<div class="jrestbox${restOpen ? ' open' : ''}"><span class="ic">🏖️</span><b>${esc(j.year)}년 면제</b>${restOpen ? rest.map(n => `<span>${esc(n)}</span>`).join('') : '<span>?</span>'}</div>`;
+  return months + rb;
+}
+async function joyRestScene(j, tok){
+  const rest = joyRestOf(j); if (!rest.length) return;
+  const el = joyOverlay(j), q = s => el.querySelector(s), arena = q('.jarena'), jq = q('.jq'), left = q('.jleft'), cg = q('.jcongrats');
+  const skip = () => tok !== JY.tok || JY.skip;
+  q('.jmonth').textContent = '🏖️'; el.classList.add('gold'); cg.className = 'jcongrats'; cg.textContent = ''; left.textContent = '';
+  q('.jstrip').innerHTML = joyStripHTML(j, m => ({cls:'done', names:j.res[m] || []}), false);
+  jq.textContent = '12달 조이마스터가 모두 정해졌어요!';
+  arena.innerHTML = `<div class="jintro"><div class="ic">🎊</div><div class="tt">그리고…</div></div>`;
+  if (!skip()) sfx.go();
+  await jwait(1800, tok);
+  jq.textContent = `올해 한 번도 안 뽑힌 ${rest.length > 1 ? rest.length + '명' : '단 한 사람'}은…`;
+  arena.innerHTML = `<div class="jintro"><div class="ic jdrum">🥁</div><div class="tt">두구두구두구…</div></div>`;
+  for (let k = 0; k < 24 && !skip(); k++){ sfx.drum(k); await jwait(Math.max(45, 140 - k * 4), tok); }
+  if (tok !== JY.tok) return;
+  // 암전 → 짜잔! → 왕관 카드
+  el.classList.add('dark'); arena.innerHTML = ''; jq.textContent = '…'; left.textContent = '';
+  await jwait(900, tok);
+  el.classList.remove('dark');
+  arena.innerHTML = `<div class="jtada">짜잔!</div>`; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  if (!skip()) sfx.go();
+  await jwait(900, tok);
+  if (tok !== JY.tok) return;
+  arena.innerHTML = `<div class="jwins">${rest.map(n => { const m = memberOf(n); return `<div class="jc win crown" data-n="${esc(n)}">${esc(n)}<small>${esc((m && m.title) || '')}</small></div>`; }).join('')}</div>`;
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  q('.jstrip').innerHTML = joyStripHTML(j, m => ({cls:'done', names:j.res[m] || []}), true);
+  const mine = myName && rest.includes(myName);
+  jq.textContent = `🏖️ ${j.year}년 조이마스터 면제!`; left.textContent = `👑 ${j.year}년 조이마스터 면제자`;
+  cg.className = 'jcongrats' + (mine ? ' me' : '');
+  cg.textContent = mine ? `🎺 빵빠레~ ${j.year}년엔 조이마스터 안 해요! 푹 쉬세요!` : `🎺 빵빠레~ ${rest.map(disp).join(' · ')}, ${j.year}년엔 조이마스터 안 해요!`;
+  if (!JY.skip){ sfx.fanfare(); if (mine) setTimeout(() => { if (tok === JY.tok) sfx.me(); }, 1600); }
+  if (!JY.skip && !jreduce()){ const cv = q('canvas'); confetti(cv, tok); setTimeout(() => confetti(cv, tok), 700); setTimeout(() => confetti(cv, tok), 1400); }
+  await jwait(2600, tok);
+  if (tok !== JY.tok) return;
+  // 깨알 약관 (재미)
+  const fine = document.createElement('div'); fine.className = 'jfine'; arena.appendChild(fine);
+  for (const line of JOY_FINE){ if (tok !== JY.tok) return; const d = document.createElement('div'); d.textContent = line; fine.appendChild(d); if (!JY.skip) sfx.hit(); await jwait(1500, tok); }
+  await jwait(3500, tok);
+  el.classList.remove('gold');
+}
+/* 다시 보기: 처음 안내 → 1~12월 → 면제자, 또는 면제자만 */
+async function joyReplayAll(onlyRest){
+  if (JY.playing || !S.joy) return;
+  JY.playing = true; JY.skip = false; const tok = JY.tok;
+  try{
+    if (!onlyRest){
+      await joyIntroScene(S.joy, tok);
+      for (let i = 0; i < 12 && !JY.skip && tok === JY.tok; i++) await joyScene(S.joy, i, {tok, replay:true});
+    }
+    if (!JY.skip && tok === JY.tok) await joyRestScene(S.joy, tok);
+  } finally { JY.playing = false; joyClose(); }
+}
+async function joyReplay(m){
+  if (JY.playing || !S.joy) return;
+  JY.playing = true; JY.skip = false; const tok = JY.tok;
+  try{ await joyScene(S.joy, m, {tok, replay:true}); if (m === 11 && !JY.skip && S.joy.shown >= 12) await joyRestScene(S.joy, tok); } finally { JY.playing = false; joyClose(); if (S.joy && JY.local < S.joy.shown) joyPlay(JY.tok); }
+}
+function joyClose(){ const el = $('#jshow'); if (el) el.remove(); }
+/* 효과음: 파일 없이 브라우저에서 바로 만든다. 처음 화면을 누른 뒤부터 소리가 나요(브라우저 규칙). */
+const SND = {on: LS.get('jari.joySound') !== 'off', ctx: null};
+function sndCtx(){
+  if (!SND.on) return null;
+  try{ if (!SND.ctx) SND.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (SND.ctx.state === 'suspended') SND.ctx.resume(); }catch(e){ return null; }
+  return SND.ctx.state === 'running' ? SND.ctx : null;
+}
+document.addEventListener('pointerdown', () => { if (SND.on) sndCtx(); }, {passive:true});
+function tone(freq, dur, opt = {}){
+  const c = sndCtx(); if (!c) return;
+  const t = c.currentTime + (opt.at || 0), o = c.createOscillator(), g = c.createGain();
+  o.type = opt.type || 'sine'; o.frequency.setValueAtTime(freq, t);
+  if (opt.to) o.frequency.exponentialRampToValueAtTime(opt.to, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(opt.vol || 0.2, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+}
+const sfx = {
+  count: () => tone(660, .18, {type:'square', vol:.12}),
+  go:    () => { tone(880, .25, {type:'square', vol:.12}); tone(1320, .3, {type:'square', vol:.08, at:.05}); },
+  out:   () => tone(300, .16, {type:'triangle', to:150, vol:.18}),
+  beat:  () => { tone(70, .16, {vol:.5}); tone(62, .2, {vol:.4, at:.2}); },
+  hit:   () => tone(520, .08, {type:'square', vol:.08}),
+  win:   () => [523, 659, 784, 1047].forEach((f, k) => tone(f, k === 3 ? .7 : .2, {type:'triangle', vol:.22, at:k * .12})),
+  me:    () => [784, 988, 1175, 1568, 1175, 1568].forEach((f, k) => tone(f, .22, {type:'square', vol:.1, at:.55 + k * .1}))
+};
+sfx.drum = (k) => tone(90 + (k % 2) * 30, .07, {type:'triangle', vol:.25});
+sfx.fanfare = () => [[523,.14],[523,.14],[523,.14],[659,.5],[587,.14],[659,.14],[784,.8]].reduce((at, [f, d]) => { tone(f, d, {type:'square', vol:.12, at}); tone(f / 2, d, {type:'triangle', vol:.12, at}); return at + d + .02; }, 0);
+
+function joyOverlay(j){
+  let el = $('#jshow');
+  if (!el){
+    el = document.createElement('div'); el.id = 'jshow'; el.className = 'jshow';
+    el.innerHTML = `<canvas></canvas><div class="jbox" role="dialog" aria-modal="true" aria-label="조이마스터 공개">
+      <button class="jsound" data-act="joysound" title="소리 켜기/끄기"></button>
+      <div class="jyear"></div><div class="jmonth"></div><div class="jq" aria-live="polite"></div>
+      <div class="jarena"></div><div class="jleft"></div><div class="jcongrats" aria-live="polite"></div>
+      <div class="jstrip"></div>
+      <div class="jfoot"><button class="btn" data-act="joyskipshow">결과 바로 보기</button></div></div>`;
+    document.body.appendChild(el);
+  }
+  { const cv = el.querySelector('canvas'); if (cv.width) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); }   // 남은 꽃가루 지우기
+  el.querySelector('.jyear').textContent = `${j.year}년 조이마스터`;
+  el.querySelector('.jsound').textContent = SND.on ? '🔊' : '🔇';
+  return el;
+}
+/* 달마다 다른 공개 연출. 누가 뽑히는지는 서버가 추첨 번호로 이미 정해 둔 값이고, 화면 연출(탈락 순서·움직임)은 보여 주기용이에요.
+   2명 이상인 달(기본 5월·12월)은 '더블 조이마스터' 특별 연출. */
+const JOY_STYLES = [
+  {k:'hint',     ic:'🕵️', t:'힌트 추리'},
+  {k:'ladder',   ic:'🪜', t:'사다리 타기'},
+  {k:'wheel',    ic:'🎡', t:'룰렛'},
+  {k:'cards',    ic:'🃏', t:'카드 뒤집기'},
+  {k:'double',   ic:'🎊', t:'더블 찬스'},
+  {k:'spot',     ic:'🔦', t:'스포트라이트'},
+  {k:'race',     ic:'🏃', t:'달리기 경주'},
+  {k:'lotto',    ic:'🎱', t:'로또 추첨기'},
+  {k:'balloon',  ic:'🎈', t:'풍선 터뜨리기'},
+  {k:'slot',     ic:'🎰', t:'슬롯머신'},
+  {k:'gacha',    ic:'🥚', t:'캡슐 뽑기'},
+  {k:'award',    ic:'🏆', t:'연말 시상식'}
+];
+function joyStyleOf(j, i){
+  const s = JOY_STYLES[i];
+  const multi = k => k === 'double' || k === 'award';
+  if ((j.res[i] || []).length >= 2) return Object.assign({}, multi(s.k) ? s : {k:'double', ic:'🎊', t:'더블 찬스'}, {multi:true});
+  if (s.k === 'double') return {k:'slot', ic:'🎰', t:'슬롯머신'};
+  return s;
+}
+const jshuf = a => { a = a.slice(); for (let x = a.length - 1; x > 0; x--){ const y = Math.floor(Math.random() * (x + 1)); [a[x], a[y]] = [a[y], a[x]]; } return a; };
+const jpick = (a, not) => { const b = a.length > 1 ? a.filter(x => x !== not) : a; return b[Math.floor(Math.random() * b.length)]; };
+const sfxPop = () => { tone(900, .09, {type:'square', to:120, vol:.14}); tone(180, .12, {type:'triangle', vol:.12, at:.02}); };
+const sfxBoom = () => { tone(140, .5, {type:'sawtooth', to:40, vol:.25}); tone(90, .6, {vol:.3, at:.05}); };
+
+async function joyScene(j, i, opt){
+  const tok = opt.tok, el = joyOverlay(j), fast = opt.fast, reduce = jreduce();
+  const q = s => el.querySelector(s), arena = q('.jarena'), cg = q('.jcongrats'), jq = q('.jq'), left = q('.jleft');
+  const alive = () => tok === JY.tok && !JY.skip;
+  const wait = ms => jwait(reduce ? Math.min(ms, 150) : ms, tok);
+  const st = joyStyleOf(j, i), names = j.res[i] || [];
+  q('.jmonth').textContent = MONTHS[i];
+  el.classList.remove('shake', 'gold');
+  const before = new Set(j.res.slice(0, i).flat());
+  const strip = curDone => { q('.jstrip').innerHTML = joyStripHTML(j, m => {
+    const vis = m === i ? curDone : m < i;   // 다시 보기 때도 뒷달은 가림
+    return {cls: m === i ? 'cur' : vis ? 'done' : '', names: vis ? j.res[m] : m === i ? '?' : null}; }, false); };
+  strip(false); cg.className = 'jcongrats'; cg.textContent = ''; left.textContent = '';
+  let pool = j.cands.filter(n => !before.has(n));
+  if (!names.every(n => pool.includes(n))) pool = j.cands.slice();   // 한 바퀴 돈 뒤엔 모두가 다시 후보
+  const card = (n, cls = '') => { const m = memberOf(n); return `<div class="jc ${cls}" data-n="${esc(n)}">${esc(n)}<small>${esc((m && m.title) || '')}</small></div>`; };
+  const C = {el, q, arena, jq, left, tok, fast, alive, wait, pool, name: names[0], names, card,
+             cardOf: n => arena.querySelector(`.jc[data-n="${CSS.escape(n)}"]`)};
+
+  // 오프닝: 이번 달 연출 이름
+  arena.innerHTML = `<div class="jintro"><div class="ic">${st.ic}</div><div class="tt">${esc(st.t)}</div></div>`;
+  jq.textContent = st.multi ? (st.k === 'award' ? `${MONTHS[i]}, 한 해를 마무리하는 시상식!` : `${MONTHS[i]}은 행사의 달!`) : `${MONTHS[i]} 조이마스터는…`;
+  if (st.multi){ el.classList.add('gold'); left.textContent = `이번 달은 조이마스터가 ${names.length}명!`; if (alive()) sfx.go(); }
+  if (i === 11 && j.cands.length > joySlots(j)){
+    const k = j.cands.length - joySlots(j);
+    left.innerHTML = `${st.multi ? `이번 달은 ${names.length}명! ` : ''}<b style="color:#ffd166">마지막 달 — 여기서 안 뽑힌 ${k}명은 ${esc(j.year)}년 조이마스터를 안 해요!</b>`;
+  }
+  if (!fast && alive()){
+    await wait(st.multi ? 1900 : 1300);
+    if (st.k !== 'race' && st.k !== 'hint'){
+      for (const c of ['3', '2', '1']){ if (!alive()) break; arena.innerHTML = `<div class="jcount">${c}</div>`; sfx.count(); await wait(650); }
+      if (alive()) sfx.go();
+    }
+  } else if (alive()) await wait(350);
+  left.textContent = '';
+
+  if (alive()){
+    try { await (JOY_PLAY[st.k] || JOY_PLAY.slot)(C); } catch (e) { console.error(e); }
+  }
+  if (tok !== JY.tok) return;
+
+  // 주인공 공개
+  el.classList.remove('shake');
+  arena.innerHTML = `<div class="jwins">${names.map(n => card(n, 'win')).join('')}</div>`;
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  const mine = myName && names.includes(myName);
+  jq.textContent = names.length > 1 ? `${MONTHS[i]} 더블 조이마스터!` : `${MONTHS[i]} 조이마스터!`; left.textContent = '';
+  cg.className = 'jcongrats' + (mine ? ' me' : '');
+  cg.textContent = mine ? '🎉 축하해요! 내가 조이마스터예요!' : `🎉 ${names.map(disp).join(' · ')} 축하해요!`;
+  if (!JY.skip){ sfx.win(); if (names.length > 1) setTimeout(() => { if (tok === JY.tok) sfx.win(); }, 650); if (mine) sfx.me(); }
+  if (!JY.skip && !reduce){
+    confetti(q('canvas'), tok);
+    if (mine || names.length > 1) setTimeout(() => confetti(q('canvas'), tok), 700);
+    if (names.length > 1 && mine) setTimeout(() => confetti(q('canvas'), tok), 1400);
+  }
+  strip(true);
+  await jwait(fast ? 1300 : names.length > 1 ? 3800 : 3000, tok);
+  el.classList.remove('gold');
+}
+
+const JOY_PLAY = {
+  /* 🎰 이름이 빠르게 돌다가 점점 느려져 멈춤 */
+  async slot(C){
+    C.arena.innerHTML = `<div class="jreel"><div class="jname"></div></div>`;
+    const nm = C.arena.querySelector('.jname'), reel = C.arena.querySelector('.jreel');
+    const steps = C.fast ? 16 : 34; let prev = '';
+    C.jq.textContent = '돌아가는 중…';
+    for (let s = 0; s < steps && C.alive(); s++){
+      const last = s === steps - 1, n = last ? C.name : (prev = jpick(C.pool.filter(x => x !== C.name || s < steps - 6), prev));
+      nm.textContent = n; nm.classList.remove('tick'); void nm.offsetWidth; nm.classList.add('tick');
+      nm.classList.toggle('slow', s > steps - 6);
+      sfx.hit();
+      const p = s / steps; await C.wait(45 + Math.pow(p, 3) * (C.fast ? 250 : 520));
+    }
+    if (C.alive()){ reel.classList.add('won'); nm.classList.add('won'); await C.wait(500); }
+  },
+
+  /* 🃏 뒤집힌 카드를 하나씩 뒤집어 꽝을 지워 나감 */
+  async cards(C){
+    const order = jshuf(C.pool);
+    C.arena.innerHTML = order.map(n => `<div class="jc down" data-n="${esc(n)}"><span class="bk">?</span></div>`).join('');
+    C.jq.textContent = '🃏 한 장씩 뒤집어요 — 마지막까지 남는 카드가 당첨!';
+    await C.wait(C.fast ? 300 : 1600);
+    const losers = jshuf(C.pool.filter(n => n !== C.name));
+    for (let k = 0; k < losers.length && C.alive(); k++){
+      const c = C.cardOf(losers[k]), rest = losers.length - k;
+      if (rest === 1){ C.jq.textContent = '마지막 두 장!'; C.el.classList.add('shake');
+        for (let b = 0; b < (C.fast ? 2 : 4) && C.alive(); b++){ sfx.beat(); await C.wait(C.fast ? 250 : 520); }
+        C.el.classList.remove('shake'); }
+      if (!C.alive()) break;
+      const m = memberOf(losers[k]);
+      c.classList.remove('down'); c.classList.add('flip', 'out'); c.innerHTML = `${esc(losers[k])}<small>${esc((m && m.title) || '')}</small>`;
+      sfx.out(); C.left.textContent = `남은 카드 ${rest}장`;
+      await C.wait(C.fast ? 90 : rest > 6 ? 300 : rest > 2 ? 600 : 900);
+    }
+    if (!C.alive()) return;
+    const w = C.cardOf(C.name), m = memberOf(C.name);
+    w.classList.remove('down'); w.classList.add('flip', 'hot'); w.innerHTML = `${esc(C.name)}<small>${esc((m && m.title) || '')}</small>`;
+    sfx.hit(); await C.wait(700);
+  },
+
+  /* 🪜 사다리 타기: 몇 명이 먼저 타서 꽝, 마지막에 주인공이 🎉 칸으로 */
+  async ladder(C){
+    const ns = jshuf(C.pool), n = ns.length, GX = 46, W = n * GX, TOP = 46, BOT = 300, LV = 11;
+    const xs = k => GX / 2 + k * GX, ly = v => TOP + 18 + v * ((BOT - TOP - 36) / (LV - 1));
+    // 가로줄 만들기 (같은 높이에 붙어 있는 가로줄은 안 만듦)
+    const rungs = [];
+    for (let v = 0; v < LV; v++){ let k = Math.floor(Math.random() * 2);
+      while (k < n - 1){ if (Math.random() < .55){ rungs.push({v, k}); k += 2; } else k += 1; } }
+    const has = (v, k) => rungs.some(g => g.v === v && g.k === k);
+    const pathOf = s => { let c = s; const pts = [[xs(c), TOP]];
+      for (let v = 0; v < LV; v++){ pts.push([xs(c), ly(v)]);
+        if (c > 0 && has(v, c - 1)) c -= 1; else if (c < n - 1 && has(v, c)) c += 1;
+        pts.push([xs(c), ly(v)]); }
+      pts.push([xs(c), BOT]); return {pts, end: c}; };
+    const win = pathOf(ns.indexOf(C.name));
+    C.arena.innerHTML = `<div class="jladder"><svg viewBox="0 -4 ${W} ${BOT + 40}" preserveAspectRatio="xMidYMid meet">
+      ${ns.map((x, k) => `<text class="nm" data-k="${k}" x="${xs(k)}" y="${TOP - 14}">${esc(shortName(x))}</text><line class="rail" x1="${xs(k)}" y1="${TOP}" x2="${xs(k)}" y2="${BOT}"/>`).join('')}
+      ${rungs.map(g => `<line class="rung" x1="${xs(g.k)}" y1="${ly(g.v)}" x2="${xs(g.k + 1)}" y2="${ly(g.v)}"/>`).join('')}
+      ${ns.map((_, k) => `<g class="prize${k === win.end ? ' goal' : ''}" data-k="${k}"><rect x="${xs(k) - 19}" y="${BOT + 4}" width="38" height="28" rx="7"/><text x="${xs(k)}" y="${BOT + 24}">${k === win.end ? '🎉' : '꽝'}</text></g>`).join('')}
+    </svg></div>`;
+    const svg = C.arena.querySelector('svg');
+    C.jq.textContent = '🎉 당첨 칸은 딱 하나! 누가 갈까?';
+    await C.wait(C.fast ? 400 : 1500);
+    const ride = async (s, ms, cls) => {
+      const p = pathOf(s), pts = p.pts.map(q => q.join(',')).join(' ');
+      let len = 0; for (let k = 1; k < p.pts.length; k++) len += Math.abs(p.pts[k][0] - p.pts[k-1][0]) + Math.abs(p.pts[k][1] - p.pts[k-1][1]);
+      const pl = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+      pl.setAttribute('points', pts); pl.setAttribute('class', 'trace ' + cls);
+      pl.style.strokeDasharray = len; pl.style.strokeDashoffset = len; svg.appendChild(pl);
+      svg.querySelector(`.nm[data-k="${s}"]`).classList.add(cls);
+      pl.getBoundingClientRect();
+      pl.style.transition = `stroke-dashoffset ${Math.round(ms * JOY_SPEED)}ms linear`; pl.style.strokeDashoffset = 0;
+      const steps = 8; for (let k = 0; k < steps && C.alive(); k++){ sfx.hit(); await C.wait(ms / steps); }
+      return p.end;
+    };
+    const decoys = jshuf(ns.map((_, k) => k).filter(k => k !== ns.indexOf(C.name))).slice(0, C.fast ? 1 : Math.min(3, n - 1));
+    for (const s of decoys){
+      if (!C.alive()) return;
+      C.jq.textContent = `${shortName(ns[s])} 출발!`;
+      const e = await ride(s, C.fast ? 900 : 2200, 'lose');
+      if (!C.alive()) return;
+      const pz = svg.querySelector(`.prize[data-k="${e}"]`); pz.classList.add('lose');
+      sfx.out(); C.jq.textContent = `${shortName(ns[s])}… 꽝! 😅`;
+      await C.wait(C.fast ? 300 : 1000);
+    }
+    if (!C.alive()) return;
+    C.jq.textContent = '남은 사람 중 한 명이 🎉 칸에… 과연?';
+    for (let b = 0; b < (C.fast ? 2 : 4) && C.alive(); b++){ sfx.beat(); await C.wait(C.fast ? 250 : 520); }
+    if (!C.alive()) return;
+    C.jq.textContent = `${shortName(C.name)} 출발!`;
+    const e = await ride(ns.indexOf(C.name), C.fast ? 1300 : 3600, 'win');
+    if (!C.alive()) return;
+    const pz = svg.querySelector(`.prize[data-k="${e}"]`); pz.classList.add('win');
+    sfx.go(); C.jq.textContent = `🎉 당첨!`;
+    await C.wait(C.fast ? 400 : 1200);
+  },
+
+  /* 🎡 룰렛 휠이 돌다가 멈춤 */
+  async wheel(C){
+    const ns = jshuf(C.pool), n = ns.length, seg = 360 / n;
+    const cols = ['#ef476f','#ffd166','#06d6a0','#118ab2','#f78c6b','#9b5de5','#00bbf9','#f15bb5'];
+    const grad = ns.map((_, k) => `${cols[k % cols.length]} ${k * seg}deg ${(k + 1) * seg}deg`).join(',');
+    C.arena.innerHTML = `<div class="jwheelbox"><div class="jpointer">▼</div><div class="jwheel" style="background:conic-gradient(${grad})">
+      ${ns.map((x, k) => `<span style="transform:rotate(${(k + .5) * seg}deg)"><b>${esc(shortName(x))}</b></span>`).join('')}</div></div>`;
+    const wh = C.arena.querySelector('.jwheel'), idx = ns.indexOf(C.name);
+    const dur = (C.fast ? 2200 : 5600) * JOY_SPEED, target = 360 * (C.fast ? 4 : 7) - (idx + .5) * seg + (Math.random() - .5) * seg * .6;
+    C.jq.textContent = '룰렛이 돌아가요…';
+    void wh.offsetWidth;
+    wh.style.transition = `transform ${dur}ms cubic-bezier(.12,.62,.08,1)`; wh.style.transform = `rotate(${target}deg)`;
+    const t0 = performance.now(); let lastSeg = -1;
+    while (C.alive() && performance.now() - t0 < dur + 100){
+      const m = getComputedStyle(wh).transform; let ang = 0;
+      if (m && m !== 'none'){ const v = m.split('(')[1].split(')')[0].split(','); ang = Math.atan2(+v[1], +v[0]) * 180 / Math.PI; }
+      const sgi = Math.floor(((360 - ang) % 360 + 360) % 360 / seg);
+      if (sgi !== lastSeg){ lastSeg = sgi; sfx.hit(); }
+      await C.wait(30);
+    }
+    if (C.alive()){ C.jq.textContent = `${shortName(C.name)}!`; await C.wait(800); }
+  },
+
+  /* 💀 한 명씩 탈락, 최후의 2인에서 심장 박동 */
+  async survival(C){
+    C.arena.innerHTML = C.pool.map(n => C.card(n)).join('');
+    const losers = jshuf(C.pool.filter(n => n !== C.name));
+    let rest = C.pool.length;
+    C.jq.textContent = rest > 1 ? '탈락자 발표 중…' : '단 한 명 남았어요!';
+    for (let k = 0; k < losers.length && C.alive(); k++){
+      const remain = rest - 1;
+      if (remain === 1){
+        const a = C.cardOf(C.name), b = C.cardOf(losers[k]);
+        [...C.arena.children].forEach(c => { if (c !== a && c !== b) c.classList.add('gone'); });
+        a.classList.add('final'); b.classList.add('final');
+        C.jq.textContent = '최후의 2인!'; C.left.textContent = '두근… 두근…';
+        C.el.classList.add('shake');
+        const flips = C.fast ? 4 : 11; let gap = C.fast ? 110 : 140;
+        for (let f = 0; f < flips && C.alive(); f++){
+          const on = f % 2 ? a : b, off = f % 2 ? b : a;
+          on.classList.add('hot'); off.classList.remove('hot');
+          if (f % 3 === 0) sfx.beat(); else sfx.hit();
+          await C.wait(gap); gap *= C.fast ? 1.15 : 1.22;
+        }
+        if (!C.alive()) break;
+        a.classList.remove('hot'); b.classList.remove('hot');
+        await C.wait(C.fast ? 200 : 700);
+        b.classList.remove('final'); b.classList.add('out'); sfx.out();
+        C.el.classList.remove('shake'); await C.wait(C.fast ? 150 : 400);
+        break;
+      }
+      const c = C.cardOf(losers[k]), near = remain <= 3;
+      if (!C.fast && near){ const alv = [...C.arena.querySelectorAll('.jc:not(.out)')];
+        for (let s = 0; s < 4 && C.alive(); s++){ const h = alv[Math.floor(Math.random() * alv.length)]; h.classList.add('hot'); sfx.hit(); await C.wait(140); h.classList.remove('hot'); } }
+      if (!C.alive()) break;
+      c.classList.add('out'); sfx.out(); rest--;
+      C.left.textContent = `남은 후보 ${rest}명`;
+      await C.wait(C.fast ? 90 : remain > 6 ? 260 : remain > 3 ? 480 : 850);
+      if (!near && remain > 4) setTimeout(() => { if (c.isConnected) c.classList.add('gone'); }, 500);
+    }
+  },
+
+  /* 🔦 조명이 이리저리 옮겨 다니다 점점 느려져 멈춤 */
+  async spot(C){
+    C.arena.innerHTML = jshuf(C.pool).map(n => C.card(n)).join('');
+    C.el.classList.add('dark');
+    C.jq.textContent = '조명이 누구에게 멈출까요?';
+    const steps = C.fast ? 14 : 30; let prev = null;
+    for (let s = 0; s < steps && C.alive(); s++){
+      const last = s === steps - 1, n = last ? C.name : jpick(C.pool, prev);
+      if (prev) C.cardOf(prev).classList.remove('hot');
+      C.cardOf(n).classList.add('hot'); prev = n;
+      if (s > steps - 5) sfx.beat(); else sfx.hit();
+      await C.wait(60 + Math.pow(s / steps, 2.6) * (C.fast ? 300 : 700));
+    }
+    C.el.classList.remove('dark');
+    if (C.alive()) await C.wait(600);
+  },
+
+  /* 🏃 달리기 경주: 역전이 일어나다 주인공이 1등으로 결승선 통과 */
+  async race(C){
+    const rs = jshuf(C.pool);
+    C.arena.innerHTML = `<div class="jrace">${rs.map(n => `<div class="ln" data-n="${esc(n)}"><span class="nm">${esc(shortName(n))}</span><div class="tr"><span class="rn">🏃</span></div></div>`).join('')}</div>`;
+    const lanes = new Map(rs.map(n => [n, C.arena.querySelector(`.ln[data-n="${CSS.escape(n)}"]`)]));
+    // 각자 결승 위치와 가속 모양: 주인공은 막판 스퍼트로 1등
+    const P = new Map(rs.map(n => [n, n === C.name ? {end:100, pw:1.9, wob:Math.random() * 6} : {end:72 + Math.random() * 25, pw:.7 + Math.random() * .8, wob:Math.random() * 6}]));
+    const dur = (C.fast ? 2600 : 7000) * JOY_SPEED, t0 = performance.now();
+    C.jq.textContent = '탕! 출발!'; sfx.go();
+    let lastTick = 0, leader = null;
+    while (C.alive()){
+      const t = Math.min(1, (performance.now() - t0) / dur);
+      let best = null, bv = -1;
+      rs.forEach(n => { const p = P.get(n); let v = p.end * Math.pow(t, p.pw) + (t < 1 ? Math.sin(t * 9 + p.wob) * 2.2 : 0);
+        v = Math.max(0, Math.min(p.end, v)); lanes.get(n).querySelector('.rn').style.left = (v * .92) + '%'; if (v > bv){ bv = v; best = n; } });
+      if (best !== leader){ if (leader) lanes.get(leader).classList.remove('lead'); lanes.get(best).classList.add('lead'); leader = best; }
+      if (performance.now() - lastTick > 260){ sfx.hit(); lastTick = performance.now(); }
+      C.jq.textContent = t < .35 ? '탕! 출발!' : t < .8 ? `선두는 ${shortName(leader)}!` : '결승선이 코앞!';
+      if (t >= 1) break;
+      await C.wait(33);
+    }
+    if (C.alive()){ lanes.get(C.name).classList.add('win'); C.jq.textContent = `🏁 ${shortName(C.name)} 1등!`; await C.wait(900); }
+  },
+
+  /* 🎱 로또 추첨기: 이름 공이 통 안에서 튀며 섞이다가 한 개가 굴러 나옴 */
+  async lotto(C){
+    const cols = ['#ef476f','#ffd166','#06d6a0','#4cc9f0','#f78c6b','#c77dff','#00bbf9','#f15bb5'];
+    const ns = jshuf(C.pool);
+    C.arena.innerHTML = `<div class="jlotto"><div class="drum">${ns.map((n, k) => `<span class="ball" data-n="${esc(n)}" style="--c:${cols[k % cols.length]}">${esc(shortName(n))}</span>`).join('')}</div><div class="chute"></div><div class="out"></div></div>`;
+    const drum = C.arena.querySelector('.drum'), R = drum.clientWidth / 2 || 120, br = 22;
+    const st = [...drum.querySelectorAll('.ball')].map(b => ({b, x: R + (Math.random() - .5) * R, y: R * 1.4, vx: (Math.random() - .5) * 6, vy: -Math.random() * 6}));
+    const step = (power) => st.forEach(p => {
+      p.vy += .5 - power * (.6 + Math.random() * .8); p.vx += (Math.random() - .5) * power * 2.4;
+      p.x += p.vx; p.y += p.vy;
+      const dx = p.x - R, dy = p.y - R, d = Math.hypot(dx, dy) || 1, lim = R - br - 3;
+      if (d > lim){ const nx = dx / d, ny = dy / d; p.x = R + nx * lim; p.y = R + ny * lim; const dot = p.vx * nx + p.vy * ny; p.vx -= 2 * dot * nx; p.vy -= 2 * dot * ny; p.vx *= .82; p.vy *= .82; }
+      p.b.style.transform = `translate(${p.x - br}px,${p.y - br}px)`;
+    });
+    C.jq.textContent = '로또 추첨기 가동! 공이 섞이는 중…'; sfx.go();
+    const dur = (C.fast ? 1800 : 4600) * JOY_SPEED, t0 = performance.now(); let snd = 0;
+    while (C.alive() && performance.now() - t0 < dur){
+      const p = (performance.now() - t0) / dur;
+      step(p < .85 ? 1 : (1 - p) * 6);
+      if (performance.now() - snd > 80){ tone(280 + Math.random() * 600, .035, {type:'triangle', vol:.07}); snd = performance.now(); }
+      await C.wait(25);
+    }
+    if (!C.alive()) return;
+    C.jq.textContent = '하나가 나온다…!'; C.el.classList.add('shake');
+    for (let k = 0; k < (C.fast ? 2 : 4) && C.alive(); k++){ sfx.beat(); step(.3); await C.wait(380); }
+    C.el.classList.remove('shake');
+    if (!C.alive()) return;
+    const w = st.find(p => p.b.dataset.n === C.name);
+    if (w){ w.b.remove(); const out = C.arena.querySelector('.out'); w.b.style.transform = ''; out.appendChild(w.b); }
+    sfxPop(); setTimeout(() => sfx.go(), 150);
+    C.jq.textContent = `🎱 나왔다! ${shortName(C.name)}!`;
+    await C.wait(1000);
+  },
+
+  /* 💣 폭탄이 넘어다니며 째깍째깍 빨라지다가 펑! */
+  async bomb(C){
+    C.arena.innerHTML = jshuf(C.pool).map(n => C.card(n)).join('');
+    C.jq.textContent = '폭탄을 돌려라! 째깍… 째깍…';
+    const steps = C.fast ? 14 : 34; let prev = null;
+    for (let s = 0; s < steps && C.alive(); s++){
+      const last = s === steps - 1, n = last ? C.name : jpick(C.pool, prev);
+      if (prev) C.cardOf(prev).classList.remove('bomb');
+      C.cardOf(n).classList.add('bomb'); prev = n;
+      tone(s % 2 ? 1200 : 900, .05, {type:'square', vol:.1});
+      const p = s / steps; await C.wait((C.fast ? 150 : 420) * Math.pow(1 - p, 1.4) + 45);
+    }
+    if (!C.alive()) return;
+    C.el.classList.add('shake'); await C.wait(C.fast ? 200 : 500);
+    sfxBoom(); C.el.classList.remove('shake');
+    C.cardOf(C.name).classList.add('boom'); C.jq.textContent = '💥 펑!'; await C.wait(800);
+  },
+
+  /* 🎈 풍선이 하나씩 터지고 마지막 풍선이 날아오름 */
+  async balloon(C){
+    const cols = ['#ef476f','#ffd166','#06d6a0','#118ab2','#f78c6b','#9b5de5','#00bbf9','#f15bb5'];
+    C.arena.innerHTML = jshuf(C.pool).map((n, k) => `<div class="jb" data-n="${esc(n)}" style="--c:${cols[k % cols.length]};animation-delay:${(k % 5) * .2}s"><i></i><span>${esc(shortName(n))}</span></div>`).join('');
+    const bOf = n => C.arena.querySelector(`.jb[data-n="${CSS.escape(n)}"]`);
+    C.jq.textContent = '풍선을 터뜨려요!';
+    const losers = jshuf(C.pool.filter(n => n !== C.name));
+    for (let k = 0; k < losers.length && C.alive(); k++){
+      const rest = losers.length - k;
+      if (rest === 1 && !C.fast){ C.jq.textContent = '마지막 두 개!'; for (let b = 0; b < 3 && C.alive(); b++){ sfx.beat(); await C.wait(520); } }
+      if (!C.alive()) break;
+      bOf(losers[k]).classList.add('pop'); sfxPop();
+      C.left.textContent = `남은 풍선 ${rest}개`;
+      await C.wait(C.fast ? 90 : rest > 6 ? 240 : rest > 2 ? 520 : 800);
+    }
+    if (C.alive()){ bOf(C.name).classList.add('up'); C.jq.textContent = '마지막 풍선이 날아올라요!'; sfx.go(); await C.wait(1300); }
+  },
+
+  /* 🕵️ 힌트를 하나씩 공개하며 후보를 좁혀 감 */
+  async hint(C){
+    C.arena.innerHTML = jshuf(C.pool).map(n => C.card(n)).join('');
+    // 이름을 자음·모음으로 쪼개 힌트를 만듦: "이름에 'ㅇ'이 들어가요", "'ㅂ'은 없어요", "받침 있는 글자 2개" …
+    const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',
+          JONG = ['', 'ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+    const jamo = n => { const c = new Set(), v = new Set(); let bat = 0;
+      for (const ch of n){ const x = ch.charCodeAt(0) - 0xAC00; if (x < 0 || x > 11171) continue;
+        c.add(CHO[Math.floor(x / 588)]); v.add(JUNG[Math.floor((x % 588) / 28)]); const jg = JONG[x % 28]; if (jg){ bat++; [...jg].forEach(z => c.add(z)); } }
+      return {c, v, bat}; };
+    const J = new Map(C.pool.map(n => [n, jamo(n)])), w = J.get(C.name) || jamo(C.name), wm = memberOf(C.name) || {};
+    const allC = new Set([].concat(...[...J.values()].map(x => [...x.c]))), allV = new Set([].concat(...[...J.values()].map(x => [...x.v])));
+    const hints = [];
+    [...w.c].forEach(z => hints.push({t:`이름에 '${z}'이 들어가요`, ok: n => J.get(n).c.has(z)}));
+    [...allC].filter(z => !w.c.has(z)).forEach(z => hints.push({t:`이름에 '${z}'은 없어요`, ok: n => !J.get(n).c.has(z)}));
+    [...w.v].forEach(z => hints.push({t:`모음 '${z}'가 들어가요`, ok: n => J.get(n).v.has(z)}));
+    [...allV].filter(z => !w.v.has(z)).forEach(z => hints.push({t:`모음 '${z}'는 없어요`, ok: n => !J.get(n).v.has(z)}));
+    hints.push({t:`받침 있는 글자가 ${w.bat}개예요`, ok: n => J.get(n).bat === w.bat});
+    if (wm.title) hints.push({t:`직급은 '${wm.title}'`, ok: n => (memberOf(n) || {}).title === wm.title});
+    const finals = [{t:`성은 '${C.name[0]}'`, ok: n => n[0] === C.name[0]}, {t:`이름 끝 글자는 '${C.name[C.name.length - 1]}'`, ok: n => n[n.length - 1] === C.name[C.name.length - 1]}];
+    // 매번 남은 후보의 40% 정도만 지우는 힌트를 골라 조금씩 좁힘 (최대 6개, 마지막엔 결정타 힌트)
+    const order = [], left = new Set(C.pool), unused = hints.slice();
+    const keepOf = (h, set) => [...set].filter(n => n === C.name || h.ok(n)).length;
+    while (order.length < 6 && left.size > 1){
+      const goal = Math.max(1.5, left.size * .6);
+      const sc = unused.map(h => ({h, keep: keepOf(h, left)})).filter(x => x.keep < left.size && x.keep > 1);
+      let pick;
+      if (sc.length && !(order.length >= 5)) pick = sc.sort((x, y) => Math.abs(x.keep - goal) - Math.abs(y.keep - goal) || Math.random() - .5)[0].h;
+      else pick = unused.concat(finals).map(h => ({h, keep: keepOf(h, left)})).filter(x => x.keep < left.size).sort((x, y) => x.keep - y.keep)[0]?.h;
+      if (!pick) break;
+      order.push(pick); unused.splice(unused.indexOf(pick), 1);
+      [...left].forEach(n => { if (n !== C.name && !pick.ok(n)) left.delete(n); });
+    }
+    while (order.length < 4){ const extra = unused.concat(finals).find(h => !order.includes(h) && h.ok(C.name)); if (!extra) break; order.push(extra); unused.splice(unused.indexOf(extra), 1); }
+    C.jq.textContent = '🕵️ 힌트로 범위를 좁혀요';
+    await C.wait(C.fast ? 200 : 1500);
+    for (const [k, h] of order.entries()){
+      if (!C.alive()) return;
+      const lastOne = k === order.length - 1 || (k >= 3 && [...C.arena.querySelectorAll('.jc:not(.out)')].filter(c => h.ok(c.dataset.n) || c.dataset.n === C.name).length === 1);
+      C.jq.textContent = `${lastOne ? '마지막 힌트!' : `힌트 ${k + 1}`} — ${h.t}`; sfx.go();
+      await C.wait(C.fast ? 300 : 2400);   // 힌트 읽을 시간
+      const outs = [...C.arena.querySelectorAll('.jc:not(.out)')].filter(c => !h.ok(c.dataset.n) && c.dataset.n !== C.name);
+      for (const c of outs){ if (!C.alive()) return; c.classList.add('out'); sfx.out(); await C.wait(C.fast ? 40 : 260); }
+      const rest = C.arena.querySelectorAll('.jc:not(.out)').length;
+      C.left.textContent = `남은 후보 ${rest}명`;
+      await C.wait(C.fast ? 250 : 1700);
+      if (rest === 1 && k >= 3) break;   // 힌트는 최소 4개까지 보여 줌
+    }
+    // 그래도 여럿 남으면 조명으로 마무리
+    const alv = [...C.arena.querySelectorAll('.jc:not(.out)')];
+    if (alv.length > 1 && C.alive()){
+      C.jq.textContent = '마지막 힌트는… 이 사람!';
+      for (let s = 0; s < (C.fast ? 4 : 8) && C.alive(); s++){ const h = alv[s % alv.length]; h.classList.add('hot'); sfx.hit(); await C.wait(180); h.classList.remove('hot'); }
+    }
+    if (C.alive()) await C.wait(300);
+  },
+
+  /* 🥚 캡슐이 덜컹덜컹 흔들리다 툭 열림 */
+  async gacha(C){
+    C.arena.innerHTML = `<div class="jgacha"><div class="cap">🥚</div><div class="pool">${jshuf(C.pool).map(n => `<span>${esc(shortName(n))}</span>`).join('')}</div></div>`;
+    const cap = C.arena.querySelector('.cap'), spans = [...C.arena.querySelectorAll('.pool span')];
+    C.jq.textContent = '캡슐을 돌려요… 드르륵';
+    const steps = C.fast ? 10 : 26;
+    for (let s = 0; s < steps && C.alive(); s++){
+      cap.classList.remove('rattle'); void cap.offsetWidth; cap.classList.add('rattle');
+      spans.forEach(x => x.classList.remove('hot')); spans[Math.floor(Math.random() * spans.length)].classList.add('hot');
+      tone(200 + Math.random() * 200, .06, {type:'triangle', vol:.12});
+      await C.wait(C.fast ? 80 : 90 + s * 12);
+    }
+    if (!C.alive()) return;
+    spans.forEach(x => x.classList.remove('hot'));
+    C.jq.textContent = '툭… 쩍!'; cap.textContent = '🐣'; cap.classList.add('open'); sfxPop();
+    await C.wait(C.fast ? 300 : 900);
+  },
+
+  /* 🏆 연말 시상식: 금색 봉투를 하나씩 열어 수상자 발표 */
+  async award(C){
+    const ns = C.names;
+    C.arena.innerHTML = `<div class="jaward"><div class="cands">${jshuf(C.pool).map(n => `<span data-n="${esc(n)}">${esc(shortName(n))}</span>`).join('')}</div>
+      <div class="envs">${ns.map((_, k) => `<div class="jenv" data-k="${k}"><div class="flap"></div><div class="seal">★</div><small>${k + 1}번째 봉투</small></div>`).join('')}</div></div>`;
+    const spans = [...C.arena.querySelectorAll('.cands span')];
+    C.jq.textContent = '🏆 노미네이트된 후보들'; C.el.classList.add('dark');
+    for (let s = 0; s < (C.fast ? 6 : 14) && C.alive(); s++){ spans.forEach(x => x.classList.remove('hot')); spans[s % spans.length].classList.add('hot'); sfx.hit(); await C.wait(110); }
+    spans.forEach(x => x.classList.remove('hot')); C.el.classList.remove('dark');
+    for (let k = 0; k < ns.length && C.alive(); k++){
+      const env = C.arena.querySelector(`.jenv[data-k="${k}"]`);
+      C.jq.textContent = `And the ${k === 0 ? 'first' : 'next'} winner is…`;
+      env.classList.add('shake1');
+      for (let d = 0; d < (C.fast ? 8 : 18) && C.alive(); d++){ sfx.drum(d); await C.wait(Math.max(45, 120 - d * 4)); }
+      if (!C.alive()) return;
+      const m = memberOf(ns[k]);
+      env.classList.remove('shake1'); env.classList.add('open');
+      env.innerHTML = `<div class="nm">${esc(ns[k])}</div><small>${esc((m && m.title) || '')}</small>`;
+      const sp = C.arena.querySelector(`.cands span[data-n="${CSS.escape(ns[k])}"]`); if (sp) sp.classList.add('won');
+      sfx.go(); C.jq.textContent = `🏆 ${shortName(ns[k])}!`;
+      await C.wait(C.fast ? 500 : 1300);
+    }
+  },
+
+  /* 🎊 더블: 릴 여러 개가 함께 돌다가 하나씩 멈춤 */
+  async double(C){
+    const ns = C.names;
+    C.arena.innerHTML = `<div class="jreels">${ns.map(() => `<div class="jreel"><div class="jname"></div></div>`).join('')}</div>`;
+    const reels = [...C.arena.querySelectorAll('.jreel')], nms = reels.map(r => r.querySelector('.jname'));
+    const stopAt = ns.map((_, k) => (C.fast ? 14 : 30) + k * (C.fast ? 6 : 16));
+    const total = stopAt[stopAt.length - 1];
+    C.jq.textContent = `${ns.length}개의 릴이 한꺼번에!`;
+    const done = new Set();
+    for (let s = 0; s <= total && C.alive(); s++){
+      ns.forEach((w, k) => {
+        if (done.has(k)) return;
+        if (s >= stopAt[k]){ nms[k].textContent = w; reels[k].classList.add('won'); nms[k].classList.add('won'); done.add(k); sfx.go();
+          C.jq.textContent = done.size < ns.length ? `${done.size}번째 조이마스터는 ${shortName(w)}! 다음은…` : '두근두근…';
+          return; }
+        const taken = [...done].map(d => ns[d]); const pick = jpick(C.pool.filter(x => !taken.includes(x)), nms[k].textContent);
+        nms[k].textContent = pick; nms[k].classList.toggle('slow', stopAt[k] - s < 6);
+      });
+      sfx.hit();
+      const rem = Math.min(...stopAt.filter((_, k) => !done.has(k)).map(v => v - s).concat([99]));
+      if (done.size && done.size < ns.length && rem > 10 && !C.fast) C.el.classList.add('shake'); else C.el.classList.remove('shake');
+      await C.wait(rem < 8 ? 60 + (8 - rem) * (C.fast ? 30 : 70) : 55);
+    }
+    C.el.classList.remove('shake');
+    if (C.alive()) await C.wait(700);
+  }
+};
+function confetti(cv, tok){
+  const W = cv.width = innerWidth, H = cv.height = innerHeight, g = cv.getContext('2d');
+  const cols = ['#ffd166','#ef476f','#06d6a0','#118ab2','#ffffff','#f78c6b'];
+  const ps = Array.from({length:140}, () => ({x: W/2 + (Math.random()-.5)*120, y: H*.42, vx: (Math.random()-.5)*16, vy: -Math.random()*15-4,
+    s: 5 + Math.random()*6, r: Math.random()*6, vr: (Math.random()-.5)*.4, c: cols[Math.floor(Math.random()*cols.length)]}));
+  const t0 = performance.now();
+  const f = now => {
+    if (tok !== JY.tok || !document.body.contains(cv)){ g.clearRect(0, 0, W, H); return; }   // 장면이 끊기면 꽃가루도 지움
+    g.clearRect(0, 0, W, H);
+    ps.forEach(p => { p.vy += .38; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s/2, -p.s/4, p.s, p.s/2); g.restore(); });
+    if (now - t0 < 2600) requestAnimationFrame(f); else g.clearRect(0, 0, W, H);
+  };
+  requestAnimationFrame(f);
+}
+function joyGrid(res, shown, rolling, year, fresh, replay){
+  const nowM = +year === new Date().getFullYear() ? new Date().getMonth() : -1;
+  return `<div class="joygrid">${MONTHS.map((mo, m) => {
+    const vis = m < shown, roll = rolling === m, mine = vis && myName && res[m].includes(myName);
+    const cls = roll ? 'roll' : !vis ? 'wait' : fresh && m === shown - 1 ? 'land' : m === nowM ? 'now' : '';
+    const act = vis && !roll && replay ? ` vis" data-act="joyreplay" title="공개 장면 다시 보기` : '';
+    return `<div class="joym ${cls}${mine ? ' me' : ''}${act}" data-m="${m}"><div class="mo">${mo}</div><div class="nm">${roll ? '…' : vis && res[m] && res[m].length ? res[m].map(n => esc(disp(n))).join('<br>') : '?'}</div></div>`; }).join('')}</div>`;
+}
+function joyCsv(rec){
+  const q = v => '"' + String(v ?? '').replace(/"/g,'""') + '"';
+  const lines = [q(`${rec.year}년 조이마스터`), [q('추첨 번호'), q(rec.code), q('참석자 숫자'), q((rec.nums||[]).join(' '))].join(','), '', [q('월'), q('조이마스터')].join(',')];
+  rec.res.forEach((ns, m) => lines.push([q(MONTHS[m]), q(ns.map(disp).join(', '))].join(',')));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], {type:'text/csv;charset=utf-8'}));
+  a.download = `조이마스터_${rec.year}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function drawJoy(){
+  const el = $('#joy'); if (!el || !CFG) return;
+  const j = S.joy, recs = S.joyRecords || [];
+  if (!S.isAdmin && !j && !recs.length){   // 아직 아무것도 안 뽑았을 때: 팀원에게 예고만
+    el.hidden = false;
+    el.innerHTML = `<div class="row"><h2 style="margin:0">🎉 조이마스터</h2><span class="grow"></span></div>
+      <div class="joylive" style="margin-top:8px"><span class="dot"></span><span>아직 안 뽑았어요. 진행자가 뽑기 시작하면 이 화면에서 한 달씩 같이 공개돼요 — 열어 두세요!</span></div>
+      <div class="joygrid" style="margin-top:10px">${MONTHS.map(mo => `<div class="joym wait"><div class="mo">${mo}</div><div class="nm">?</div></div>`).join('')}</div>`;
+    return;
+  }
+  el.hidden = false;
+  if (JY.edit && (!j || j.shown < 12)) JY.edit = null;
+  const busy = ui.busy, rolling = JY.rolling >= 0;
+  let h = (ui.msg && viewOf() === 'joy' ? `<div class="note ${ui.msg.kind||''}" style="margin-bottom:10px">${esc(ui.msg.text)}</div>` : '') + `<div class="row" style="margin-bottom:4px"><h2 style="margin:0">🎉 조이마스터</h2><span class="muted" style="font-size:13px">1월~12월 매달 담당</span>
+    <span class="grow"></span><button class="joysound" data-act="joysound">${SND.on ? '🔊 소리 켜짐' : '🔇 소리 꺼짐'}</button></div>`;
+  if (j){
+    const done = j.shown >= 12, live = JY.local < j.shown || rolling;
+    h += `<div class="row" style="margin-top:6px"><b>${esc(j.year)}년</b>
+      <span class="muted" style="font-size:13px">추첨 번호 <b class="mono">${esc(j.code)}</b> · 참석자 숫자 ${esc(j.nums.join(' '))} · 후보 ${j.cands.length}명 · ${esc(joyPerText(j.per))}</span>
+      <span class="grow"></span>${j.status === 'saved' ? '<span class="tag">확정됨</span>' : done ? '' : `<span class="muted" style="font-size:13px">${j.mode === 'cards' ? `${(j.picks || []).length}/${j.cands.length}명 뽑음` : `${j.shown}/12 공개`}</span>`}
+      ${done && j.res.every(Boolean) ? `<button class="btn mini" data-act="joyverify">${JY.verify ? '검증 닫기' : '검증'}</button> <button class="btn mini" data-act="joycsv">엑셀(CSV)</button>` : ''}</div>`;
+    { const rn = joyRestNote(j), rest = done ? joyRestOf(j) : [];
+      if (rest.length) h += `<div class="note" style="margin-top:8px">🏖️ ${esc(j.year)}년 조이마스터 면제: <b>${esc(rest.map(disp).join(', '))}</b> — 빵빠레~ 🎺
+        <div class="muted" style="font-size:13px;margin-top:4px">${JOY_FINE.map(s => esc(s.replace(/\n/g, ' '))).join('<br>')}</div></div>`;
+      else if (rn && !done) h += `<div class="muted" style="font-size:14px;margin-top:6px">👥 ${esc(rn)}. 누가 쉬는지는 ${j.mode === 'cards' ? '카드를 다 뽑은 뒤' : '12월 공개 뒤에'} 빵빠레와 함께 알려 드려요! 🎺</div>`; }
+    if (j.mode === 'cards'){
+      const ps = j.picks || [], byIdx = new Map(ps.map(p => [p.idx, p])), left = j.cands.filter(n => !ps.some(p => p.name === n));
+      if (S.isAdmin && JY.proxy && !left.includes(JY.proxy)) JY.proxy = '';
+      const who = S.isAdmin ? JY.proxy : myName, myPick = ps.find(p => p.name === myName);
+      const canPick = !done && j.status === 'open' && !busy && who && left.includes(who);
+      if (!done) h += `<div class="joylive"><span class="dot"></span><span>🃏 카드 뽑는 중 · ${ps.length}/${j.cands.length}명 — 이름을 고르고 뒤집힌 카드를 한 장 누르세요! 뽑으면 모든 화면에 바로 나와요.</span></div>`;
+      h += `<div class="row" style="margin-top:8px"><label class="row" style="gap:8px">${S.isAdmin
+          ? `<span>대신 뽑을 사람</span><select id="joyProxy"><option value="">(진행자가 대신 뽑을 때만)</option>${left.map(n => `<option value="${esc(n)}" ${JY.proxy===n?'selected':''}>${esc(disp(n))}</option>`).join('')}</select>`
+          : `<span>나는</span><select id="joyMe"><option value="">이름을 고르세요</option>${j.cands.map(n => `<option value="${esc(n)}" ${myName===n?'selected':''}>${esc(disp(n))}</option>`).join('')}</select>`}</label>
+        ${!S.isAdmin && myPick ? `<b style="color:var(--accent)">내 카드: ${joyCardLabel(myPick.m)}${myPick.m >= 0 ? ' 🎉' : ''}</b>` : canPick ? '<b style="color:var(--accent)">아래에서 카드를 한 장 고르세요 👇</b>' : !S.isAdmin && myName && !j.cands.includes(myName) ? '<span class="muted">이번 후보가 아니에요</span>' : ''}</div>`;
+      h += `<div class="jdeck">${j.cands.map((_, k) => { const p = byIdx.get(k);
+        return p ? `<div class="jdc up ${p.m < 0 ? 'rest' : ''} ${p.name === myName ? 'mine' : ''}"><b>${joyCardLabel(p.m)}</b><span>${esc(shortName(p.name))}</span></div>`
+                 : `<button class="jdc" data-act="joypick" data-i="${k}" ${canPick ? '' : 'disabled'} title="${k + 1}번 카드">🂠</button>`; }).join('')}</div>`;
+      if (left.length && !done) h += `<div class="muted" style="font-size:13px;margin-top:6px">아직 안 뽑은 사람: ${esc(left.map(shortName).join(', '))}</div>`;
+      h += joyGrid(j.res, 12, -1, j.year, false, false);
+    } else {
+    if (!done) h += `<div class="joylive"><span class="dot"></span><span>조이마스터 공개 중 · ${j.shown}/12 — 이 화면을 열어 두면 진행자가 공개할 때마다 같이 나와요!</span></div>`;
+    if (!S.isAdmin) h += `<div class="row" style="margin-top:8px"><label class="row" style="gap:8px"><span>나는</span>
+      <select id="joyMe"><option value="">이름을 고르면 내 달을 알려 드려요</option>${j.cands.map(n => `<option value="${esc(n)}" ${myName===n?'selected':''}>${esc(disp(n))}</option>`).join('')}</select></label>
+      ${myName && j.cands.includes(myName) ? (() => { const ms = MONTHS.filter((_, m) => m < JY.local && j.res[m].includes(myName));
+        return `<b style="color:var(--accent)">${ms.length ? '내 차례: ' + ms.join(', ') + ' 🎉' : done ? '올해는 쉬어요' : '아직 안 나왔어요… 두근두근'}</b>`; })() : ''}</div>`;
+    h += joyGrid(j.res, JY.local, JY.rolling, j.year, live || (JY.local === j.shown && j.shown < 12), true);
+    if (JY.local > 0) h += `<div class="row" style="margin-top:6px;gap:8px"><span class="muted" style="font-size:12px">공개된 달을 누르면 그 달 공개 장면을 다시 볼 수 있어요.</span>
+      ${done && !live ? `<span class="grow"></span><button class="btn mini" data-act="joyreplayall">🎬 처음부터 다시 보기</button>${joyRestOf(j).length ? '<button class="btn mini" data-act="joyreplayrest">🏖️ 면제자 다시 보기</button>' : ''}` : ''}</div>`;
+    }
+    if (JY.verify) h += `<ul class="v" style="margin-top:8px">${JY.verify.map(v => `<li>${v.edit ? '✏️' : v.ok ? '✅' : '❌'} ${esc(v.t)}</li>`).join('')}</ul>
+      <div class="muted" style="font-size:13px">${JY.verify.every(v => v.ok) ? '이 화면에서 추첨 번호로 다시 계산한 원래 결과가 서버 기록과 같아요.' : '다시 계산한 값과 다른 항목이 있어요!'}${JY.verify.some(v => v.edit) ? ' ✏️ 는 뽑힌 뒤 진행자가 직접 바꾼 달이에요.' : ''}</div>`;
+    if (j.orig && !JY.edit){ const ch = MONTHS.map((mo, m) => (j.orig[m] || []).join(',') !== (j.res[m] || []).join(',') ? `${mo}(원래 ${j.orig[m].join(', ')})` : '').filter(Boolean);
+      if (ch.length) h += `<div class="muted" style="font-size:13px;margin-top:6px">✏️ 진행자가 고친 달: ${esc(ch.join(' · '))}</div>`; }
+    if (S.isAdmin && JY.edit){
+      const opts = MEMBERS.filter(m => m.name);
+      h += `<div class="note" style="margin-top:10px">✏️ <b>결과 수정</b> — 바꿀 달의 이름을 고르고 [수정 저장]을 누르세요. 원래 뽑힌 결과는 검증에 그대로 남아요.${j.status === 'saved' ? ' 확정 기록과 시트도 같이 바뀌어요.' : ''}</div>
+        <div class="joyedit">${JY.edit.map((ns, m) => { const chg = ns.filter(Boolean).join(',') !== (j.res[m] || []).join(',');
+          return `<div class="em ${chg ? 'chg' : ''}"><b>${MONTHS[m]}</b>${ns.map((n, k) => `<select data-jem="${m}" data-jek="${k}"><option value="">— 없음 —</option>${opts.map(o => `<option value="${esc(o.name)}" ${o.name === n ? 'selected' : ''}>${esc(disp(o.name))}</option>`).join('')}</select>`).join('')}
+            ${ns.length < 3 ? `<button class="btn mini" style="margin-top:4px" data-act="joyeditadd" data-m="${m}">+ 한 명 더</button>` : ''}</div>`; }).join('')}</div>
+        <div class="row" style="margin-top:8px"><button class="btn primary" data-act="joyeditsave" ${busy ? 'disabled' : ''}>수정 저장</button><button class="btn" data-act="joyeditcancel">취소</button></div>`;
+    }
+    if (S.isAdmin){
+      h += `<div class="row" style="margin-top:10px">`;
+      if (!done && j.mode !== 'cards') h += `<button class="btn primary" data-act="joynext" ${busy || rolling ? 'disabled' : ''}>🎲 ${MONTHS[j.shown]} 공개</button>
+        <button class="btn" data-act="joyall" ${busy || rolling ? 'disabled' : ''}>남은 달 모두 공개</button>`;
+      else if (j.status !== 'saved') h += `<button class="btn primary" data-act="joysave" ${busy || live || JY.edit ? 'disabled' : ''}>이 결과로 확정 · 저장</button>`;
+      if (done && !JY.edit) h += `<button class="btn" data-act="joyedit" ${busy || live ? 'disabled' : ''}>✏️ 결과 수정</button>`;
+      h += `<span class="grow"></span>${JY.confirmReset
+        ? `<span class="note bad" style="padding:6px 10px">${j.status === 'saved' ? '화면에서만 내려요. 확정 기록은 남아요.' : '지금 뽑은 결과를 버려요.'}</span><button class="btn" data-act="joycancelreset">취소</button><button class="btn danger" data-act="joyreset" ${busy?'disabled':''}>${j.status === 'saved' ? '내리기' : '버리기'}</button>`
+        : `<button class="btn mini" data-act="joyaskreset">${j.status === 'saved' ? '화면에서 내리고 새로 뽑기' : '처음부터 다시'}</button>`}</div>`;
+    }
+  }
+  if (S.isAdmin && (!j || j.status === 'saved')){
+    const cands = joyCands(), slots = joyPerArr(JY.per).reduce((a, b) => a + b, 0), nums = seedNumbers(JY.nums), out = joyOut();
+    const note = !cands.length ? '' : JY.mode === 'cards' ? (cands.length >= slots ? `카드 ${cands.length}장 = 달 카드 ${slots}장${cands.length > slots ? ` + 쉬는 카드 ${cands.length - slots}장` : ''}. 후보가 각자 한 장씩 뽑아요.` : `⚠️ 카드 방식은 후보(${cands.length}명)가 자리(${slots}개)보다 많거나 같아야 해요.`)
+      : cands.length >= slots ? `후보 ${cands.length}명 중 ${slots}명이 한 번씩 맡아요${cands.length > slots ? ` (${cands.length - slots}명은 그해 쉬어요)` : ''}.`
+      : `후보 ${cands.length}명 · ${slots}자리라서 ${slots - cands.length}명은 두 번 맡아요 (한 바퀴 돈 뒤 같은 순서로 이어져요).`;
+    const form = `<div class="row" style="align-items:flex-end;margin-top:8px">
+        <label class="field"><span>연도</span><input id="jy_year" inputmode="numeric" value="${esc(JY.year)}" style="width:90px"></label>
+        <label class="field"><span>뽑는 방식</span><select id="jy_mode"><option value="reveal" ${JY.mode !== 'cards' ? 'selected' : ''}>진행자가 한 달씩 공개</option><option value="cards" ${JY.mode === 'cards' ? 'selected' : ''}>각자 카드 뽑기</option></select></label>
+        <label class="field" style="flex:1;min-width:180px"><span>참석자가 부른 숫자 (2개 이상, 띄어쓰기로)</span><input id="jy_nums" value="${esc(JY.nums)}" placeholder="예: 7 1004 38"></label>
+        <div class="codebox"><small>추첨 번호 미리보기</small><div class="v" id="jyPreview">${nums.length >= 2 && /^\d{4}$/.test(JY.year) ? esc(seedCode(joySeed(JY.year, nums))) : '----–----'}</div></div></div>
+      <div style="margin-top:10px"><span class="muted" style="font-size:13px">달마다 몇 명 — 누르면 1→2→3명으로 바뀌어요 (모두 ${slots}자리)</span>
+        <div class="joyper">${joyPerArr(JY.per).map((n, m) => `<button class="btn mini ${n > 1 ? 'many' : ''}" data-act="joyper" data-m="${m}">${MONTHS[m]}<br><b>${n}명</b></button>`).join('')}</div></div>
+      <div style="margin-top:10px"><span class="muted" style="font-size:13px">후보 ${cands.length}명 — 누르면 빠지거나 다시 들어가요</span>
+        <div class="joychips">${MEMBERS.filter(m => m.name).map(m => `<button class="btn mini ${out.includes(m.name) ? 'off' : ''}" data-act="joyc" data-n="${esc(m.name)}">${esc(disp(m.name))}</button>`).join('')}</div></div>
+      <div class="row" style="margin-top:10px"><button class="btn primary" data-act="joystart" ${busy?'disabled':''}>🎉 조이마스터 뽑기</button><span class="muted" style="font-size:13px">${esc(note)} 뽑은 뒤 한 달씩 공개하면 모든 화면에 같이 나와요.</span></div>`;
+    h += `<details style="margin-top:${j ? 12 : 6}px" ${JY.open ? 'open' : ''} data-joyopen="open"><summary>새 조이마스터 뽑기 <span class="muted" style="font-size:13px">(진행자만 보여요)</span></summary>
+      <div class="muted" style="font-size:14px;margin-top:6px">참석자 몇 명이 숫자를 하나씩 부르게 하고 뽑아요. 결과는 그 숫자로만 정해지고, 누구나 검증할 수 있어요.</div>${form}</details>`;
+  }
+  const others = recs.filter(x => !j || x.id !== j.savedId);
+  if (others.length){
+    const v = others.find(x => x.id === JY.view);
+    h += `<details style="margin-top:12px" ${JY.recsOpen || JY.view ? 'open' : ''} data-joyopen="recsOpen"><summary>지난 조이마스터 ${others.length}건</summary><div class="tablewrap" style="margin-top:6px"><table class="rec"><thead><tr><th>연도</th><th>추첨 번호</th><th>확정</th><th></th></tr></thead><tbody>
+      ${others.map(x => `<tr><td><b>${esc(x.year)}년</b></td><td class="mono">${esc(x.code)}</td><td>${esc(String(x.savedAt).replace('T',' '))}</td><td>
+        <button class="btn mini" data-act="joyview" data-id="${esc(x.id)}">${JY.view === x.id ? '닫기' : '보기'}</button> <button class="btn mini" data-act="joyreccsv" data-id="${esc(x.id)}">CSV</button>
+        ${S.isAdmin ? (JY.confirmDel === x.id ? ` <button class="btn mini danger" data-act="joydel" data-id="${esc(x.id)}" ${busy?'disabled':''}>정말 지우기</button> <button class="btn mini" data-act="joycanceldel">취소</button>`
+          : ` <button class="btn mini danger" data-act="joyaskdel" data-id="${esc(x.id)}">삭제</button>`) : ''}</td></tr>`).join('')}</tbody></table></div>
+      ${v ? `<div style="margin-top:6px"><b>${esc(v.year)}년</b> <span class="muted" style="font-size:13px">참석자 숫자 ${esc(v.nums.join(' '))}</span>${joyGrid(v.res, 12, -1, v.year, false)}</div>` : ''}</details>`;
+  }
+  if (S.isAdmin && j && j.savedId && JY.confirmDel !== j.savedId) h += `<div class="row" style="margin-top:8px"><span class="grow"></span><button class="btn mini danger" data-act="joyaskdel" data-id="${esc(j.savedId)}">이 확정 기록 삭제</button></div>`;
+  else if (S.isAdmin && j && j.savedId) h += `<div class="row" style="margin-top:8px"><span class="grow"></span><span class="note bad" style="padding:6px 10px">확정 기록을 지울까요? 되돌릴 수 없어요</span><button class="btn mini danger" data-act="joydel" data-id="${esc(j.savedId)}" ${busy?'disabled':''}>지우기</button><button class="btn mini" data-act="joycanceldel">취소</button></div>`;
+  el.innerHTML = h;
+}
+async function joyStart(){
+  const nums = seedNumbers(JY.nums), cands = joyCands();
+  if (!/^\d{4}$/.test(JY.year)){ ui.msg = {text:'조이마스터 연도를 4자리로 넣어 주세요.', kind:'bad'}; return draw(); }
+  if (!cands.length){ ui.msg = {text:'조이마스터 후보를 한 명 이상 골라 주세요.', kind:'bad'}; return draw(); }
+  if (nums.length < 2){ ui.msg = {text:'참석자가 부른 숫자를 2개 이상 넣어 주세요.', kind:'bad'}; return draw(); }
+  if (await api('joyStart', {year:JY.year, per:JY.per, nums, cands, mode:JY.mode})){
+    JY.nums = ''; JY.open = false; JY.confirmReset = false;
+    ui.msg = S.joy && S.joy.mode === 'cards' ? {text:`카드 뽑기를 시작했어요. 추첨 번호 ${S.joy.code} — 팀원들이 각자 이름을 고르고 카드를 한 장씩 뽑으면 돼요.`, kind:'ok'}
+      : S.joy ? {text:`${S.joy.year}년 조이마스터를 뽑았어요. 추첨 번호 ${S.joy.code} — 이제 한 달씩 공개하세요.`, kind:'ok'}
+                   : {text:'서버가 조이마스터를 모르는 버전이에요. Code.gs 를 새 버전으로 올려 주세요.', kind:'bad'};
+    draw(); $('#joy').scrollIntoView({behavior:'smooth', block:'start'});
+  }
 }
 
 /* ---------- 뽑는 방법 투표 ---------- */
@@ -1263,6 +2392,8 @@ document.addEventListener('click', e => {
   if (seatBtn){ ui.sel = seatBtn.dataset.seat; ui.msg = null; draw(); return; }
   const a = e.target.closest('[data-act]'); if (!a || a.disabled) return;
   const k = a.dataset.act;
+  if (k === 'gohome'){ if (viewOf() !== 'home') setView('home'); return; }
+  if (k === 'goview'){ setView(a.dataset.v); return; }
   if (k === 'pick') pickSeat();
   else if (k === 'play'){ const ph = phase(); const n = actorFor(ph); if (n) play(n); }
   else if (k === 'revealone') api('reveal', {});
@@ -1302,6 +2433,43 @@ document.addEventListener('click', e => {
   else if (k === 'ebigdel'){ const cur = cellAt(ui.edit.sel.r, ui.edit.sel.c); ui.edit.blocks = ui.edit.blocks.filter(b => b !== cur.block); draw(); }
   else if (k === 'esave') editSave();
   else if (k === 'ereset'){ if (confirm('직접 바꾼 배치를 지우고 처음 배치로 되돌릴까요?')) api('layoutReset').then(ok => { if (ok){ ui.edit = null; ui.msg = {text:'처음 배치로 되돌렸어요.', kind:'ok'}; draw(); } }); }
+  else if (k === 'joyper'){ const pa = joyPerArr(JY.per), m = +a.dataset.m; pa[m] = pa[m] % 3 + 1; JY.per = pa; LS.set('jari.joyPer', JSON.stringify(pa)); drawJoy(); }
+  else if (k === 'joyc'){ const out = joyOut(), n = a.dataset.n, i = out.indexOf(n); if (i >= 0) out.splice(i, 1); else out.push(n); LS.set('jari.joyOut', JSON.stringify(out)); drawJoy(); }
+  else if (k === 'joystart') joyStart();
+  else if (k === 'joyreplay') joyReplay(+a.dataset.m);
+  else if (k === 'joyskipshow'){ JY.skip = true; }
+  else if (k === 'joysound'){ SND.on = !SND.on; LS.set('jari.joySound', SND.on ? 'on' : 'off'); if (SND.on){ sndCtx(); sfx.hit(); }
+    const b = $('#jshow .jsound'); if (b) b.textContent = SND.on ? '🔊' : '🔇'; drawJoy(); }
+  else if (k === 'joynext') api('joyReveal', {});
+  else if (k === 'joyall') api('joyReveal', {all:true});
+  else if (k === 'joypick'){
+    const name = S.isAdmin ? JY.proxy : myName;
+    if (!name){ ui.msg = {text: S.isAdmin ? '대신 뽑을 사람을 먼저 고르세요.' : '위에서 내 이름을 먼저 고르세요.', kind:'bad'}; draw(); return; }
+    a.disabled = true; api('joyCard', {name, index:+a.dataset.i}).then(ok => { if (ok){ ui.msg = null; if (S.isAdmin) JY.proxy = ''; draw(); } });
+  }
+  else if (k === 'joyreplayall') joyReplayAll(false);
+  else if (k === 'joyreplayrest') joyReplayAll(true);
+  else if (k === 'joyedit'){ JY.edit = S.joy.res.map(ns => ns.slice()); JY.verify = null; drawJoy(); }
+  else if (k === 'joyeditadd'){ const m = +a.dataset.m; if (JY.edit && JY.edit[m].length < 3) JY.edit[m].push(''); drawJoy(); }
+  else if (k === 'joyeditcancel'){ JY.edit = null; drawJoy(); }
+  else if (k === 'joyeditsave'){
+    const res = JY.edit.map(ns => ns.filter((n, i, x) => n && x.indexOf(n) === i));
+    const empty = res.findIndex(ns => !ns.length);
+    if (empty >= 0){ ui.msg = {text:`${MONTHS[empty]}에 한 명 이상 넣어 주세요.`, kind:'bad'}; draw(); return; }
+    api('joyEdit', {res}).then(ok => { if (ok){ JY.edit = null; JY.verify = null; ui.msg = {text:'조이마스터 결과를 고쳤어요. 모든 화면에 바로 반영돼요.', kind:'ok'}; draw(); } });
+  }
+  else if (k === 'joysave') api('joySave').then(ok => { if (ok){ ui.msg = {text:`${S.joy.year}년 조이마스터를 확정했어요. 시트 '조이마스터' 탭에도 남겨요.`, kind:'ok'}; draw(); } });
+  else if (k === 'joyaskreset'){ JY.confirmReset = true; drawJoy(); }
+  else if (k === 'joycancelreset'){ JY.confirmReset = false; drawJoy(); }
+  else if (k === 'joyreset') api('joyReset').then(ok => { JY.confirmReset = false; if (ok){ JY.open = true; ui.msg = null; } draw(); });
+  else if (k === 'joyverify'){ JY.verify = JY.verify ? null : joyCheck(S.joy); drawJoy(); }
+  else if (k === 'joycsv') joyCsv(S.joy);
+  else if (k === 'joyview'){ JY.view = JY.view === a.dataset.id ? null : a.dataset.id; drawJoy(); }
+  else if (k === 'joyreccsv') joyCsv(S.joyRecords.find(x => x.id === a.dataset.id));
+  else if (k === 'joyaskdel'){ JY.confirmDel = a.dataset.id; drawJoy(); }
+  else if (k === 'joycanceldel'){ JY.confirmDel = null; drawJoy(); }
+  else if (k === 'joydel'){ const id = a.dataset.id; api('joyDel', {id}).then(ok => { JY.confirmDel = null; if (ok){ if (JY.view === id) JY.view = null; const n = S.sheetRows;
+    ui.msg = {text: n > 0 ? `조이마스터 기록을 지웠어요. 시트 '조이마스터' 탭의 ${n}줄도 함께 지웠어요.` : n === 0 ? '조이마스터 기록을 지웠어요.' : '조이마스터 기록을 지웠어요. 시트 줄은 직접 지워 주세요.', kind:'ok'}; } draw(); }); }
   else if (k === 'loginopen'){ loginOpen = true; draw(); const p = $('#pin'); if (p) p.focus(); }
   else if (k === 'loginclose'){ loginOpen = false; draw(); }
   else if (k === 'login'){ const p = $('#pin'); if (p && p.value) login(p.value.trim()); }
@@ -1315,6 +2483,10 @@ document.addEventListener('change', e => {
   else if (t.id === 'v_part'){ ui.vform.part = t.value; }
   else if (t.dataset.vopt){ const o = ui.vform.opts.filter(x => x !== t.dataset.vopt); if (t.checked) o.push(t.dataset.vopt); ui.vform.opts = METHODS.map(x => x[0]).filter(x => o.includes(x)); draw(); }
   else if (t.id === 'proxy'){ ui.proxy = t.value; ui.sel = null; draw(); }
+  else if (t.dataset && t.dataset.jem !== undefined && JY.edit){ JY.edit[+t.dataset.jem][+t.dataset.jek] = t.value; drawJoy(); }
+  else if (t.id === 'joyProxy'){ JY.proxy = t.value; drawJoy(); }
+  else if (t.id === 'jy_mode'){ JY.mode = t.value; LS.set('jari.joyMode', JY.mode); drawJoy(); }
+  else if (t.id === 'joyMe'){ myName = t.value; LS.set('jari.myName', myName); draw(); }
   else if (t.id === 'f_zone'){ ui.form.zone = t.value; draw(); }
   else if (t.id === 'f_orderHow'){ ui.form.orderHow = t.value; draw(); }
   else if (t.id === 'f_show'){ ui.form.show = t.value; LS.set('jari.show', t.value); draw(); }
@@ -1325,6 +2497,7 @@ document.addEventListener('change', e => {
   else if (ui.edit && t.id === 'e_fixed'){ const cur = cellAt(ui.edit.sel.r, ui.edit.sel.c); cur.seat.fixed = t.value;
     if (t.value && (cur.seat.label === '고정석' || !cur.seat.label)) cur.seat.label = t.value; draw(); }
 });
+document.addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.joyopen) JY[d.dataset.joyopen] = d.open; }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'pin' && e.target.value) login(e.target.value.trim()); });
 document.addEventListener('input', e => {
   const t = e.target;
@@ -1333,6 +2506,12 @@ document.addEventListener('input', e => {
     const cur = cellAt(ui.edit.sel.r, ui.edit.sel.c);
     if (t.id === 'e_label' && cur.seat) cur.seat.label = t.value; else if (cur.block) cur.block.text = t.value;
     drawEditMap(); return;
+  }
+  if (t.id === 'jy_year' || t.id === 'jy_nums'){
+    JY[t.id.slice(3)] = t.value.trim();
+    const nums = seedNumbers(JY.nums), p = $('#jyPreview');
+    if (p) p.textContent = nums.length >= 2 && /^\d{4}$/.test(JY.year) ? seedCode(joySeed(JY.year, nums)) : '----–----';
+    return;
   }
   if (t.id && t.id.startsWith('f_') && t.id !== 'f_zone'){
     ui.form[t.id.slice(2)] = t.value;
@@ -1344,6 +2523,7 @@ document.addEventListener('input', e => {
 window.addEventListener('resize', () => { if (G && G.c && !animBusy){ G.key = ''; drawGameCard(); } });
 
 /* ---------- 시작 ---------- */
+document.body.dataset.view = viewOf();
 function initConfig(c){
   CFG = c; FLOW = c.flow; MEMBERS = c.members; SEATS = c.seats;
   FREE = SEATS.filter(s => !s.fixed && !s.spare).map(s => s.id);
