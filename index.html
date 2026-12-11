@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="회계정보팀 좌석 순번 입력 — 내 차례에 자리를 고르세요.">
-<meta property="og:title" content="자리뽑기">
-<meta property="og:description" content="회계정보팀 좌석 순번 입력 — 내 차례에 자리를 고르세요.">
+<meta name="description" content="회계정보팀 자리뽑기 · 조이마스터 — 내 차례에 자리를 고르고, 1월~12월 조이마스터를 같이 뽑아요.">
+<meta property="og:title" content="자리뽑기 · 조이마스터">
+<meta property="og:description" content="회계정보팀 자리뽑기 · 조이마스터 — 내 차례에 자리를 고르고, 1월~12월 조이마스터를 같이 뽑아요.">
 <meta property="og:type" content="website">
-<title>자리뽑기 순번 입력</title>
+<title>자리뽑기 · 조이마스터</title>
 <style>
 /* 한 줄 세로 흐름 — 상태 띠 → 내 이름 → 게임 → 진행자 메뉴 → 좌석도 → 순번표 → 기록 */
 :root{
@@ -416,7 +416,7 @@ body[data-view="home"] #gohome{display:none}
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><h1 data-act="gohome">자리뽑기</h1><span class="muted" id="subtitle">좌석 순번 입력</span><button class="btn mini" id="gohome" data-act="gohome">← 처음 화면</button></div>
+  <div class="top"><h1 data-act="gohome" id="apptitle">자리뽑기</h1><span class="muted" id="subtitle">좌석 순번 입력</span><button class="btn mini" id="gohome" data-act="gohome">← 처음 화면</button></div>
   <div id="offline" class="note bad offline" hidden>서버와 연결이 잠시 끊겼어요. 인터넷 연결을 확인해 주세요. 다시 연결되면 자동으로 이어져요.</div>
   <div id="home"><div class="homebtns">
     <button class="homebtn" data-act="goview" data-v="seat"><span class="ic">🪑</span><span class="tt">자리뽑기</span><span class="st" id="hseat">불러오는 중…</span></button>
@@ -1239,7 +1239,15 @@ function drawOrdersAndRest(r, ph, shown, viewRec){
 
 /* ---------- 처음 화면: 자리뽑기 / 조이마스터 고르기 (주소 #seat / #joy) ---------- */
 const viewOf = () => { const h = location.hash.replace('#', ''); return h === 'seat' || h === 'joy' ? h : 'home'; };
-function applyView(){ document.body.dataset.view = viewOf(); drawHome(); }
+function applyView(){ document.body.dataset.view = viewOf(); drawTitle(); drawHome(); }
+/* 화면에 따라 제목 바꾸기: 처음 화면 / 자리뽑기 / 조이마스터 */
+function drawTitle(){
+  const v = viewOf(), team = (S && S.config && S.config.team) || '', h = $('#apptitle'), sub = $('#subtitle'); if (!h || !sub) return;
+  const [a, b, doc] = v === 'joy' ? ['🎉 조이마스터', `${team} 1월~12월 조이마스터 뽑기`, '조이마스터 뽑기']
+    : v === 'seat' ? ['🪑 자리뽑기', `${team} 좌석 순번 입력`, '자리뽑기 순번 입력']
+    : ['자리뽑기 · 조이마스터', `${team} 자리뽑기와 조이마스터를 한곳에서`, '자리뽑기 · 조이마스터'];
+  h.textContent = a; sub.textContent = b.trim(); document.title = doc;
+}
 function setView(v, replace){
   const url = location.pathname + location.search + (v === 'home' ? '' : '#' + v);
   if (replace) history.replaceState(null, '', url); else history.pushState(null, '', url);
@@ -2528,7 +2536,7 @@ function initConfig(c){
   CFG = c; FLOW = c.flow; MEMBERS = c.members; SEATS = c.seats;
   FREE = SEATS.filter(s => !s.fixed && !s.spare).map(s => s.id);
   FIXED = new Set(SEATS.filter(s => s.fixed).map(s => s.fixed));
-  $('#subtitle').textContent = `${c.team} 좌석 순번 입력`;
+  drawTitle();
 }
 poll();
 </script>

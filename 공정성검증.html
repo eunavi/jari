@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자리뽑기 · 조이마스터 공정성 검증</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1d2330;--muted:#6b7385;--line:#e2e5ec;--pri:#3b5bdb;--ok:#1f8a54;--ok-soft:#e3f4ea;--bad:#c92a2a;--bad-soft:#fde8e8;--code:#f0f2f7}
+@media (prefers-color-scheme: dark){:root{--bg:#12151c;--card:#1b1f2a;--ink:#e6e9f0;--muted:#98a0b3;--line:#2c3242;--pri:#7c93f5;--ok:#5fd08f;--ok-soft:#173226;--bad:#ff7b7b;--bad-soft:#3a1d1f;--code:#232838}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Malgun Gothic","맑은 고딕",system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:17px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+.btn.primary{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+select,input,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;max-width:100%}
+textarea{width:100%;min-height:70px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);flex:1 1 200px}
+label.f>*{color:var(--ink)}
+.code{font-family:Consolas,monospace;background:var(--code);padding:1px 6px;border-radius:5px}
+ul.v{list-style:none;padding:0;margin:0}
+ul.v>li{padding:10px 0;border-top:1px solid var(--line)}
+ul.v>li:first-child{border-top:0}
+.ok{color:var(--ok)} .bad{color:var(--bad)}
+.sum{padding:12px 14px;border-radius:10px;font-weight:700;margin-top:12px}
+.sum.ok{background:var(--ok-soft)} .sum.bad{background:var(--bad-soft)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+th,td{border-top:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:400}
+td.diff{color:var(--bad);font-weight:700}
+details summary{cursor:pointer;color:var(--muted)}
+pre{background:var(--code);padding:10px;border-radius:8px;overflow:auto;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🔍 자리뽑기 · 조이마스터 공정성 검증</h1>
+  <div class="muted">자리뽑기 사이트와 <b>따로 떨어진</b> 파일이에요. 추첨 번호만으로 순번·게임 결과를 이 화면에서 직접 다시 계산해서, 서버에 저장된 결과와 똑같은지 맞춰 봐요.</div>
+
+  <div class="card">
+    <h2>어떻게 공정한가요?</h2>
+    <ol class="small" style="margin:0;padding-left:20px">
+      <li>추첨 당일, 참석자 몇 명이 <b>각자 아무 숫자나</b> 불러요. 진행자도 결과를 미리 알 수 없어요.</li>
+      <li><b>추첨일 + 그 숫자들</b>을 이어 붙인 글자가 '씨앗'이 되고, 여기서 추첨 번호(예: <span class="code">A1B2-C3D4</span>)가 나와요.</li>
+      <li>순번·사다리·핀볼·룰렛·카드 결과는 모두 이 씨앗으로만 계산돼요. 같은 씨앗이면 누가 언제 계산해도 결과가 같고, 숫자 하나만 바뀌어도 결과가 완전히 달라져요.</li>
+      <li>그래서 이 파일로 다시 계산했을 때 결과가 같으면, 그 뒤에 아무도 결과를 손대지 않았다는 뜻이에요.</li>
+    </ol>
+    <div class="muted small" style="margin-top:6px">※ '순번 뽑고 직접 고르기'에서 각자 고른 자리, 'PL 지정', '오프라인 제비뽑기로 정한 순번'은 사람이 정한 것이라 계산 검증 대상이 아니에요.</div>
+  </div>
+
+  <div class="card">
+    <h2>1. 서버 결과 검증</h2>
+    <div class="row">
+      <button class="btn primary" id="load">서버에서 결과 불러오기</button>
+      <select id="pick" hidden></select>
+      <span class="muted small" id="loadMsg"></span>
+    </div>
+    <div id="out"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. 직접 계산해 보기 (서버 없이)</h2>
+    <div class="muted small">추첨일과 그날 불렀던 숫자를 넣으면 추첨 번호와 순번이 바로 나와요. 진행자가 발표한 것과 같은지 비교해 보세요.</div>
+    <div class="row" style="margin-top:10px;align-items:flex-start">
+      <label class="f">추첨일<input type="date" id="mDate"></label>
+      <label class="f">참석자가 부른 숫자 (부른 순서대로, 띄어쓰기로 구분)<input id="mNums" placeholder="예: 7 42 13"></label>
+    </div>
+    <div class="row" style="margin-top:8px;align-items:flex-start">
+      <label class="f">파트 이름 (사이트 표시 그대로, 예: 관리파트)<input id="mPart"></label>
+      <label class="f" style="flex-basis:100%">그 파트 뽑는 사람 이름 (순서 상관없음, 띄어쓰기·쉼표로 구분)<textarea id="mNames"></textarea></label>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="btn primary" id="calc">계산</button></div>
+    <div id="mOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>3. 🎉 조이마스터 검증</h2>
+    <div class="muted small">1월~12월 조이마스터도 같은 방식이에요. <b>연도 + 참석자가 부른 숫자</b>가 씨앗이 되고, 후보를 가나다순으로 놓은 뒤 이 씨앗으로 섞어서 1월부터 차례로 채워요.
+      (달마다 인원이 다르면 그만큼씩, 남는 사람은 그해 면제) · '각자 카드 뽑기' 방식은 카드 더미를 같은 씨앗으로 섞어요.</div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn primary" id="jload">서버에서 조이마스터 불러오기</button>
+      <select id="jpick" hidden></select>
+      <span class="muted small" id="jloadMsg"></span>
+    </div>
+    <div id="jout"></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0 10px">
+    <b>직접 계산해 보기 (서버 없이)</b>
+    <div class="row" style="margin-top:8px;align-items:flex-start">
+      <label class="f" style="flex:0 1 120px">연도<input id="jYear" inputmode="numeric" placeholder="2027"></label>
+      <label class="f">참석자가 부른 숫자 (부른 순서대로)<input id="jNums" placeholder="예: 7 23 512"></label>
+    </div>
+    <div class="row" style="margin-top:8px;align-items:flex-start">
+      <label class="f" style="flex-basis:100%">후보 이름 (순서 상관없음, 띄어쓰기·쉼표로 구분)<textarea id="jNames"></textarea></label>
+      <label class="f" style="flex-basis:100%">달마다 인원 (1월~12월, 12개)<input id="jPer" value="1 1 1 1 2 1 1 1 1 1 1 2"></label>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="btn primary" id="jcalc">계산</button></div>
+    <div id="jmOut"></div>
+  </div>
+
+  <details class="card">
+    <summary>계산 방법 자세히 (개발자용)</summary>
+    <div class="small" style="margin-top:8px">
+      씨앗 = <span class="code">추첨일|숫자1,숫자2,…</span> (예: <span class="code">2026-11-25|7,42,13</span>)<br>
+      추첨 번호 = hash128("code|" + 씨앗) 첫 32비트를 16진수 8자리로<br>
+      난수 = sfc32(hash128(씨앗 + "|" + 태그)) · 섞기 = Fisher–Yates<br>
+      순번 태그 <span class="code">part|파트|choose|1</span> (명단은 가나다 정렬 후 섞음) · 구역 태그 <span class="code">zone|파트|1</span> · 게임 태그 <span class="code">part|파트|방법|1</span><br>
+      조이마스터 씨앗 = <span class="code">연도-joy|숫자1,숫자2,…</span> · 순서 태그 <span class="code">joy</span> (후보 가나다 정렬 후 섞음) · 카드 더미 태그 <span class="code">joycards</span><br>
+      이 파일의 계산 코드는 사이트(index.html)·서버(Code.gs)와 똑같아요. 메모장으로 열어 &lt;script&gt; 부분을 직접 읽어 보셔도 돼요.
+    </div>
+  </details>
+</div>
+
+<script>
+'use strict';
+/* ===== 계산 (사이트 index.html · 서버 Code.gs 와 똑같은 코드) ===== */
+function hash128(str){
+  let h1=1779033703,h2=3144134277,h3=1013904242,h4=2773480762;
+  for (let i=0;i<str.length;i++){ const k=str.charCodeAt(i);
+    h1=h2^Math.imul(h1^k,597399067); h2=h3^Math.imul(h2^k,2869860233);
+    h3=h4^Math.imul(h3^k,951274213); h4=h1^Math.imul(h4^k,2716044179); }
+  h1=Math.imul(h3^(h1>>>18),597399067); h2=Math.imul(h4^(h2>>>22),2869860233);
+  h3=Math.imul(h1^(h3>>>17),951274213); h4=Math.imul(h2^(h4>>>19),2716044179);
+  return [(h1^h2^h3^h4)>>>0,(h2^h1)>>>0,(h3^h1)>>>0,(h4^h1)>>>0];
+}
+function sfc32(a,b,c,d){ return function(){ a>>>=0;b>>>=0;c>>>=0;d>>>=0; let t=(a+b)|0; a=b^b>>>9; b=c+(c<<3)|0; c=(c<<21|c>>>11); d=d+1|0; t=t+d|0; c=c+t|0; return (t>>>0)/4294967296; }; }
+const rngOf = (seed, tag) => { const h = hash128(seed+'|'+tag); return sfc32(h[0],h[1],h[2],h[3]); };
+const seedCode = seed => { const h = hash128('code|'+seed); return h[0].toString(16).padStart(8,'0').toUpperCase().replace(/(.{4})/,'$1-'); };
+function seededShuffle(arr, rng){ const a = arr.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(rng()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const seedNumbers = t => (String(t).match(/\d+/g) || []).map(n => String(+n));
+const makeSeed = (date, nums) => `${date}|${nums.join(',')}`;
+function ladderEnd(rungs, c){ for (const row of rungs){ if (row[c]) c++; else if (c>0 && row[c-1]) c--; } return c; }
+function computeStep(method, people, seats, rng){
+  if (method === 'ladder'){
+    const n = seats.length, L = Math.max(9, n+3), rungs = [];
+    for (let l=0;l<L;l++){ const row=[]; for (let i=0;i<n-1;i++) row.push(!row[i-1] && rng() < 0.5); rungs.push(row); }
+    const tops = people.concat(Array(n-people.length).fill(null)), map = {};
+    tops.forEach((p,c) => { if (p) map[seats[ladderEnd(rungs,c)]] = p; });
+    return {map};
+  }
+  if (method === 'choose') return {order: seededShuffle(people, rng)};
+  if (method === 'cards') return {cards: seededShuffle(seats, rng)};
+  const sh = seededShuffle(seats, rng), map = {};
+  people.forEach((p,i) => map[sh[i]] = p);
+  return {map};
+}
+const byCode = (a,b) => a < b ? -1 : a > b ? 1 : 0;
+const sortCode = a => a.slice().sort(byCode);
+const COMPUTED = ['ladder','pinball','roulette','reveal','cards'];
+const MNAME = {ladder:'사다리타기', pinball:'핀볼', roulette:'룰렛', reveal:'이름 공개', choose:'순번 뽑고 직접 고르기', cards:'카드 뽑기', assign:'PL 지정'};
+
+/* ===== 조이마스터 계산 (Code.gs computeJoy_ · joyDeck_ 와 똑같음) ===== */
+const JMONTHS = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+function joyPerArr(per){ const a = Array.isArray(per) ? per : []; const out = []; for (let m = 0; m < 12; m++) out.push(Math.max(1, Math.min(3, Number(Array.isArray(per) ? a[m] : per) || 1))); return out; }
+function computeJoy(seed, cands, per){
+  const order = seededShuffle(sortCode(cands), rngOf(seed, 'joy')), pa = joyPerArr(per), out = []; let at = 0;
+  for (let m = 0; m < 12; m++){ const ns = []; for (let k = 0; k < pa[m]; k++){ const n = order[(at + k) % order.length]; if (!ns.includes(n)) ns.push(n); } at += pa[m]; out.push(ns); }
+  return out;
+}
+function joyDeck(seed, cands, per){ const d = []; joyPerArr(per).forEach((n, m) => { for (let k = 0; k < n; k++) d.push(m); }); while (d.length < cands.length) d.push(-1); return seededShuffle(d, rngOf(seed, 'joycards')); }
+const joyRest = (cands, res) => { const u = new Set([].concat(...res.filter(Boolean))); return sortCode(cands).filter(n => !u.has(n)); };
+function joyVerify(j){
+  const items = [], seed = j.year + '-joy|' + (j.nums || []).join(',');
+  items.push({ok: seed === j.seed && seedCode(seed) === j.code, t:`추첨 번호 ${j.code}`, d:`씨앗 <span class="code">${esc(seed)}</span> → 다시 계산한 추첨 번호 <b class="code">${seedCode(seed)}</b>`});
+  if (j.mode === 'cards'){
+    const deck = joyDeck(seed, j.cands, j.per), picks = j.picks || [];
+    const bad = picks.filter(p => deck[p.idx] !== p.m);
+    items.push({ok: !bad.length, t:`카드 ${picks.length}장 — 뽑은 카드의 내용이 추첨 번호로 섞은 카드 더미와 ${bad.length ? '다름' : '같음'}`,
+      d: `<table><tr><th>이름</th><th>카드 번호</th><th>나온 것</th><th>다시 계산</th></tr>${picks.map(p => `<tr><td>${esc(p.name)}</td><td>${p.idx + 1}번</td><td>${p.m < 0 ? '면제' : JMONTHS[p.m]}</td><td class="${deck[p.idx] === p.m ? '' : 'diff'}">${deck[p.idx] < 0 ? '면제' : JMONTHS[deck[p.idx]]}</td></tr>`).join('')}</table>`});
+  } else {
+    const exp = computeJoy(seed, j.cands, j.per), base = j.orig || j.res, shown = j.res.map((x, m) => x != null && (j.shown == null || m < j.shown));
+    let rows = '', ok = true;
+    for (let m = 0; m < 12; m++){
+      if (!shown[m]){ rows += `<tr><td>${JMONTHS[m]}</td><td class="muted">아직 공개 전</td><td class="muted">-</td></tr>`; continue; }
+      const same1 = same(base[m], exp[m]); if (!same1) ok = false;
+      rows += `<tr><td>${JMONTHS[m]}</td><td>${esc(base[m].join(', '))}</td><td class="${same1 ? '' : 'diff'}">${esc(exp[m].join(', '))}</td></tr>`;
+    }
+    items.push({ok, t:`달별 조이마스터 — 다시 계산한 값과 ${ok ? '같음' : '다름'}`, d:`<table><tr><th>달</th><th>저장된 결과${j.orig ? ' (수정 전 원래 결과)' : ''}</th><th>다시 계산</th></tr>${rows}</table>`});
+  }
+  if (j.orig){
+    const ed = []; for (let m = 0; m < 12; m++) if (!same(j.orig[m], j.res[m])) ed.push(`${JMONTHS[m]}: ${esc(j.orig[m].join(', '))} → <b>${esc(j.res[m].join(', '))}</b>`);
+    items.push({ok: true, warn: true, t:'진행자가 뽑은 뒤 직접 고친 달이 있어요', d: ed.join('<br>')});
+  }
+  if ((j.shown == null || j.shown >= 12) && j.res.every(Boolean)){
+    const rest = joyRest(j.cands, j.res);
+    if (rest.length) items.push({ok: true, t:`${j.year}년 면제: ${rest.join(', ')}`, d:'12달 중 한 번도 안 뽑힌 사람이에요.'});
+  }
+  return items;
+}
+
+/* ===== 화면 ===== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbxCJk1rGxg9rQK-ffwhVVE4q8vcC_DHMfy3Z4drCeU6zTCQhQf26vaTlJkmn4SiUs0n/exec';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const ymd = d => d ? String(d).replace(/-/g,'.') : '-';
+const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+let DATA = null;
+
+function stages(r, flow){
+  const seq = r.sequence || 'mgmt';
+  if (seq === 'together') return [{key:'전체', parts:flow.map(f => f.part)}];
+  const st = flow.map(f => ({key:f.part, parts:[f.part]}));
+  return seq === 'fin' ? st.reverse() : st;
+}
+const stageMethod = (r, st) => st.parts.length > 1 ? 'choose' : ((r.methods || {})[st.key] || 'choose');
+
+function orderTable(exp, got){
+  const n = Math.max(exp.length, got.length);
+  let h = '<table><tr><th>순번</th><th>다시 계산</th><th>실제 결과</th></tr>';
+  for (let i=0;i<n;i++) h += `<tr><td>${i+1}</td><td>${esc(exp[i])}</td><td class="${exp[i]===got[i]?'':'diff'}">${esc(got[i])}</td></tr>`;
+  return h + '</table>';
+}
+function mapTable(exp, got, label){
+  const ids = [...new Set(Object.keys(exp).concat(Object.keys(got)))].sort((a,b) => byCode(label(a), label(b)));
+  let h = '<table><tr><th>자리</th><th>다시 계산</th><th>실제 결과</th></tr>';
+  ids.forEach(id => h += `<tr><td>${esc(label(id))}</td><td>${esc(exp[id])}</td><td class="${exp[id]===got[id]?'':'diff'}">${esc(got[id])}</td></tr>`);
+  return h + '</table>';
+}
+
+/** 한 회차 검증: r = 회차 정보, parts = 게임 정보, picks = [{seat,name,card}], cfg = 그때 설정 */
+function verify(r, parts, picks, cfg, seats){
+  const out = [], flow = cfg.flow;
+  const sObj = {}; (seats || []).forEach(s => sObj[s.id] = s);
+  const label = id => { const s = sObj[id]; return s ? (/^\d+$/.test(s.label) ? s.label+'번' : s.label) : id; };
+
+  if (r.seed){
+    const seed = makeSeed(r.drawDate, r.nums || []), code = seedCode(seed);
+    out.push({ok: r.seed === seed && r.code === code,
+      t:`추첨 번호 ${r.code}`, d:`추첨일 ${ymd(r.drawDate)} + 참석자 숫자 ${esc((r.nums||[]).join(' '))} → 다시 계산한 추첨 번호 <span class="code">${code}</span>`});
+  } else out.push({ok:true, t:'추첨 번호 없음', d:'이 회차는 추첨 없이 진행됐어요 (오프라인 제비뽑기 순번 / PL 지정).'});
+
+  const f0 = flow[0];
+  if (f0 && f0.zones && f0.zones.length && r.zone !== null && r.zone !== undefined){
+    if (r.zoneHow === 'random'){
+      const z = Math.floor(rngOf(r.seed, `zone|${f0.part}|1`)() * f0.zones.length);
+      out.push({ok: z === r.zone, t:`${f0.part} 구역 랜덤 → ${r.zoneName}`, d:`다시 계산한 구역: ${esc(f0.zones[z] ? f0.zones[z].name : z)}`});
+    } else out.push({ok:true, t:`${f0.part} 구역 ${r.zoneName}`, d:'진행자가 직접 고른 구역이에요 (추첨 아님).'});
+  }
+
+  for (const st of stages(r, flow)){
+    const method = stageMethod(r, st), got = (r.orders || {})[st.key] || [];
+    if (method === 'assign') out.push({ok:true, t:`${st.key} — PL 지정`, d:'추첨 없이 PL이 정한 자리예요.'});
+    else if (r.orderHow === 'manual') out.push({ok:true, t:`${st.key} 순번 — 오프라인 제비뽑기`, d:'오프라인에서 뽑은 순번을 진행자가 입력했어요.'});
+    else {
+      // 명단은 가나다 정렬한 뒤 섞기 때문에, 실제 순번에 있는 사람들을 정렬해서 다시 섞으면 같아야 한다
+      const exp = seededShuffle(sortCode(got), rngOf(r.seed, `part|${st.key}|choose|1`));
+      const eq = same(exp, got);
+      const moved = !eq && (r.events || []).some(e => /맨 뒤로/.test(e.t));
+      out.push({ok: eq || moved, warn: moved, t:`${st.key} 순번 (${got.length}명)`,
+        d:(moved ? '⚠️ 결석자를 맨 뒤로 미룬 기록이 있어서 순서가 일부 달라요. 아래 표에서 뒤로 간 사람만 다른지 확인하세요.<br>' : '') +
+          `명단: ${esc(sortCode(got).join(', '))}` + orderTable(exp, got)});
+    }
+    const info = parts && parts[st.key];
+    if (info && COMPUTED.includes(info.method)){
+      const notes = [];
+      let ok = info.tag === `part|${st.key}|${info.method}|1`;
+      if (!ok) notes.push('계산에 쓴 태그가 정해진 규칙과 달라요.');
+      if (info.reserve){
+        const pick = seededShuffle(info.reserve.from, rngOf(r.seed, info.reserve.tag)).slice(0, info.reserve.k);
+        if (!pick.every(id => (info.seats||[]).includes(id))){ ok = false; notes.push('구역 자리 남겨 두기 추첨이 맞지 않아요.'); }
+      }
+      const res = computeStep(info.method, info.people || [], info.seats || [], rngOf(r.seed, info.tag));
+      const actual = {};
+      picks.filter(p => (info.people || []).includes(p.name)).forEach(p => actual[p.seat] = p.name);
+      let table = '';
+      if (res.map){
+        const expPlaced = {}; Object.keys(res.map).forEach(id => { if (Object.values(actual).includes(res.map[id])) expPlaced[id] = res.map[id]; });
+        if (info.map && !same(res.map, info.map)){ ok = false; notes.push('서버에 저장된 결과표가 다시 계산한 값과 달라요.'); }
+        if (!same(Object.keys(expPlaced).sort(), Object.keys(actual).sort()) || Object.keys(actual).some(id => actual[id] !== res.map[id])){ ok = false; notes.push('실제로 앉은 자리가 계산 결과와 달라요.'); }
+        table = mapTable(expPlaced, actual, label);
+      }
+      if (res.cards){
+        if (info.cards && !same(res.cards, info.cards)){ ok = false; notes.push('카드 순서가 다시 계산한 값과 달라요.'); }
+        const exp = {}, act = {};
+        picks.filter(p => (info.people || []).includes(p.name) && p.card !== undefined && p.card !== null).forEach(p => {
+          exp[res.cards[p.card]] = p.name; act[p.seat] = p.name;
+          if (res.cards[p.card] !== p.seat){ ok = false; }
+        });
+        if (!ok && !notes.length) notes.push('뒤집은 카드의 자리 번호가 계산 결과와 달라요.');
+        table = `<div class="muted small">카드 순서(추첨 번호로 섞음): ${esc(res.cards.map(label).join(' · '))}</div>` + mapTable(exp, act, label);
+      }
+      out.push({ok, t:`${st.key} ${MNAME[info.method] || info.method} 결과`, d:(notes.length ? `<span class="bad">${notes.map(esc).join(' ')}</span>` : '') + table});
+    } else if (method === 'choose' && r.orderHow !== 'manual'){
+      out.push({ok:true, t:`${st.key} 자리`, d:'순번대로 각자 직접 고른 자리라 계산 검증 대상이 아니에요.'});
+    }
+  }
+  return out;
+}
+
+function render(){
+  const sel = $('#pick'), v = sel.value, cfg = DATA.config;
+  let r, parts, picks, seats, title;
+  if (v === 'now'){
+    r = DATA.round; parts = DATA.parts || {}; picks = Object.values(DATA.picks || {}); seats = cfg.seats;
+    title = `진행 중인 회차 (${r.status === 'picking' ? '진행 중' : '확정됨'})`;
+  } else {
+    r = DATA.records.find(x => x.id === v); parts = r.parts || {}; picks = r.picks || []; seats = (r.layout && r.layout.seats) || cfg.seats;
+    title = `저장된 기록 · 추첨일 ${ymd(r.drawDate)}`;
+  }
+  const items = verify(r, parts, picks, cfg, seats), allOk = items.every(x => x.ok), warn = items.some(x => x.warn);
+  let h = `<div class="muted small" style="margin-top:12px">${esc(title)} · 자리 이동일 ${ymd(r.moveDate)}${r.memo ? ' · ' + esc(r.memo) : ''}</div><ul class="v">`;
+  items.forEach(x => h += `<li><b class="${x.ok ? 'ok' : 'bad'}">${x.ok ? (x.warn ? '⚠️' : '✅') : '❌'} ${esc(x.t)}</b><div class="small">${x.d || ''}</div></li>`);
+  h += `</ul><div class="sum ${allOk ? 'ok' : 'bad'}">${allOk ? (warn ? '추첨 결과가 다시 계산한 값과 같아요. (결석자 순번 조정 기록이 있어요 — ⚠️ 항목 확인)' : '모든 추첨 결과가 추첨 번호로 다시 계산한 값과 똑같아요.') : '다시 계산한 값과 다른 항목이 있어요! ❌ 항목을 진행자에게 알려 주세요.'}</div>`;
+  $('#out').innerHTML = h;
+}
+
+$('#load').onclick = async () => {
+  const btn = $('#load'); btn.disabled = true; $('#loadMsg').textContent = '불러오는 중…';
+  try{
+    const res = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({fn:'state', auth:{pin:'', device:'verify'}, known:null}), redirect:'follow', credentials:'omit', cache:'no-store'});
+    if (!res.ok) throw new Error('서버 응답 오류 (' + res.status + ')');
+    const j = await res.json(); if (j.fatal) throw new Error(j.fatal);
+    DATA = j; DATA.records = DATA.records || [];
+    const sel = $('#pick'); let opts = '';
+    if (j.round) opts += `<option value="now">진행 중인 회차 · 추첨일 ${ymd(j.round.drawDate)}${j.round.code ? ' · ' + esc(j.round.code) : ''}</option>`;
+    DATA.records.forEach(x => opts += `<option value="${esc(x.id)}">기록 · 추첨일 ${ymd(x.drawDate)}${x.code ? ' · ' + esc(x.code) : ''}${x.memo ? ' · ' + esc(x.memo) : ''}</option>`);
+    if (!opts){ $('#loadMsg').textContent = '아직 뽑은 회차가 없어요.'; return; }
+    sel.innerHTML = opts; sel.hidden = false; sel.onchange = render;
+    $('#loadMsg').textContent = `${j.config.team || ''} · 불러왔어요`;
+    render();
+  }catch(e){ $('#loadMsg').textContent = '불러오지 못했어요: ' + (e.message || e); }
+  finally{ btn.disabled = false; btn.textContent = '다시 불러오기'; }
+};
+
+$('#calc').onclick = () => {
+  const date = $('#mDate').value, nums = seedNumbers($('#mNums').value), part = $('#mPart').value.trim();
+  const names = $('#mNames').value.split(/[\s,]+/).filter(Boolean);
+  if (!date || nums.length < 1){ $('#mOut').innerHTML = '<div class="bad small" style="margin-top:8px">추첨일과 숫자를 넣어 주세요.</div>'; return; }
+  const seed = makeSeed(date, nums);
+  let h = `<div style="margin-top:12px">씨앗 <span class="code">${esc(seed)}</span><br>추첨 번호 <b class="code" style="font-size:18px">${seedCode(seed)}</b></div>`;
+  if (part && names.length){
+    const order = seededShuffle(sortCode(names), rngOf(seed, `part|${part}|choose|1`));
+    h += `<div style="margin-top:8px"><b>${esc(part)} 순번</b><ol style="margin:4px 0">${order.map(n => `<li>${esc(n)}</li>`).join('')}</ol></div>`;
+  } else h += '<div class="muted small">파트 이름과 명단까지 넣으면 순번도 계산해 드려요.</div>';
+  $('#mOut').innerHTML = h;
+};
+$('#mDate').value = new Date().toISOString().slice(0,10);
+
+/* 조이마스터 */
+let JDATA = null;
+function jrender(){
+  const v = $('#jpick').value, j = v === 'now' ? JDATA.joy : (JDATA.joyRecords || []).find(x => x.id === v);
+  if (!j) return;
+  const items = joyVerify(j), allOk = items.every(x => x.ok), warn = items.some(x => x.warn);
+  let h = `<div class="muted small" style="margin-top:12px">${esc(j.year)}년 · 후보 ${j.cands.length}명 · ${j.mode === 'cards' ? '각자 카드 뽑기' : '진행자가 한 달씩 공개'}${v === 'now' && j.mode !== 'cards' && j.shown < 12 ? ` · ${j.shown}월까지 공개됨` : ''}</div><ul class="v">`;
+  items.forEach(x => h += `<li><b class="${x.ok ? 'ok' : 'bad'}">${x.ok ? (x.warn ? '✏️' : '✅') : '❌'} ${esc(x.t)}</b><div class="small">${x.d || ''}</div></li>`);
+  h += `</ul><div class="sum ${allOk ? 'ok' : 'bad'}">${allOk ? (warn ? '추첨 결과는 다시 계산한 값과 같아요. (진행자가 고친 달은 위 ✏️ 항목에 있어요)' : '조이마스터 결과가 추첨 번호로 다시 계산한 값과 똑같아요.') : '다시 계산한 값과 다른 항목이 있어요! ❌ 항목을 진행자에게 알려 주세요.'}</div>`;
+  $('#jout').innerHTML = h;
+}
+$('#jload').onclick = async () => {
+  const btn = $('#jload'); btn.disabled = true; $('#jloadMsg').textContent = '불러오는 중…';
+  try{
+    const res = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({fn:'state', auth:{pin:'', device:'verify'}, known:null}), redirect:'follow', credentials:'omit', cache:'no-store'});
+    if (!res.ok) throw new Error('서버 응답 오류 (' + res.status + ')');
+    const j = await res.json(); if (j.fatal) throw new Error(j.fatal);
+    JDATA = j; let opts = '';
+    if (j.joy && !(j.joy.savedId)) opts += `<option value="now">진행 중 · ${esc(j.joy.year)}년 · ${esc(j.joy.code)}</option>`;
+    (j.joyRecords || []).forEach(x => opts += `<option value="${esc(x.id)}">기록 · ${esc(x.year)}년 · ${esc(x.code)}${x.editedAt ? ' · ✏️수정됨' : ''}</option>`);
+    if (!opts){ $('#jloadMsg').textContent = '아직 뽑은 조이마스터가 없어요.'; return; }
+    const sel = $('#jpick'); sel.innerHTML = opts; sel.hidden = false; sel.onchange = jrender;
+    $('#jloadMsg').textContent = '불러왔어요'; jrender();
+  }catch(e){ $('#jloadMsg').textContent = '불러오지 못했어요: ' + (e.message || e); }
+  finally{ btn.disabled = false; btn.textContent = '다시 불러오기'; }
+};
+$('#jcalc').onclick = () => {
+  const year = $('#jYear').value.trim(), nums = seedNumbers($('#jNums').value), names = [...new Set($('#jNames').value.split(/[\s,]+/).filter(Boolean))];
+  const per = (String($('#jPer').value).match(/\d+/g) || []).map(Number);
+  if (!/^\d{4}$/.test(year) || nums.length < 1 || !names.length){ $('#jmOut').innerHTML = '<div class="bad small" style="margin-top:8px">연도(4자리), 숫자, 후보 이름을 넣어 주세요.</div>'; return; }
+  const seed = year + '-joy|' + nums.join(','), res = computeJoy(seed, names, per.length === 12 ? per : 1), rest = joyRest(names, res);
+  $('#jmOut').innerHTML = `<div style="margin-top:12px">씨앗 <span class="code">${esc(seed)}</span><br>추첨 번호 <b class="code" style="font-size:18px">${seedCode(seed)}</b></div>
+    <table><tr><th>달</th><th>조이마스터</th></tr>${res.map((ns, m) => `<tr><td>${JMONTHS[m]}</td><td>${esc(ns.join(', '))}</td></tr>`).join('')}</table>
+    ${rest.length ? `<div style="margin-top:6px">🏖️ ${esc(year)}년 면제: <b>${esc(rest.join(', '))}</b></div>` : ''}
+    <div class="muted small" style="margin-top:6px">※ '진행자가 한 달씩 공개' 방식의 결과예요. 진행자가 발표한 것과 같은지 비교해 보세요.</div>`;
+};
+$('#jYear').value = String(new Date().getFullYear() + (new Date().getMonth() >= 9 ? 1 : 0));
+</script>
+</body>
+</html>
